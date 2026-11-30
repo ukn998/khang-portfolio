@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khang Nguyen · UX + Business Analytics Portfolio</title>
+<meta name="description" content="Field notes from Khang Nguyen, a UX and business-analytics student at Purdue: case studies in user research, AI workflows and chatbot design.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/khang-nguyen-field-notes-ds-50c6ee51-d820-4fde-b062-546febaefd2c/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/khang-nguyen-field-notes-ds-50c6ee51-d820-4fde-b062-546febaefd2c/tokens/colors.css">
+<link rel="stylesheet" href="_ds/khang-nguyen-field-notes-ds-50c6ee51-d820-4fde-b062-546febaefd2c/tokens/typography.css">
+<link rel="stylesheet" href="_ds/khang-nguyen-field-notes-ds-50c6ee51-d820-4fde-b062-546febaefd2c/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/khang-nguyen-field-notes-ds-50c6ee51-d820-4fde-b062-546febaefd2c/tokens/textures.css">
+<link rel="stylesheet" href="_ds/khang-nguyen-field-notes-ds-50c6ee51-d820-4fde-b062-546febaefd2c/styles.css">
+<script src="_ds/khang-nguyen-field-notes-ds-50c6ee51-d820-4fde-b062-546febaefd2c/_ds_bundle.js"></script>
+<style>
+html,body{margin:0;background:#F4EEE1;color:#1A1814}
+*{box-sizing:border-box}
+a{color:#1A1814}
+a:hover{color:#C24A20}
+input,textarea,button{font:inherit;color:inherit}
+</style>
+</helmet>
+<div class="kn-page" style="min-height:100vh;position:relative;overflow-x:hidden">
+
+<div style="position:sticky;top:0;z-index:30;background:var(--tex-noise),var(--paper-100);padding:0 var(--gutter)">
+<div style="max-width:1200px;margin:0 auto">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.NavBar" links="{{ navLinks }}" active="{{ activeNav }}" on-navigate="{{ navTo }}" right="{{ navRight }}" hint-size="100%,66px"></x-import>
+</div>
+</div>
+
+<main style="max-width:1200px;margin:0 auto;padding:0 var(--gutter) 40px">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="00 Home" style="display:flex;flex-direction:column;gap:56px;padding-top:48px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="kn-label" style="display:flex;gap:18px;flex-wrap:wrap"><span>Khang Nguyen · Portfolio</span><span>UX + Business Analytics · Purdue</span></div>
+<h1 class="kn-hero" style="font-size:clamp(64px,9vw,116px)">I study people first, then design.</h1>
+<p class="kn-prose" style="margin:0;max-width:460px">Hi, I'm Khang. I design for the people using a product and for the business behind it. Inside: who I am, three projects, a love of baking (and economics), and where to find me.</p>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Button" icon-right="arrow-right" onClick="{{ goAbout }}" hint-size="200px,44px">Open the journal</x-import>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Button" variant="link" onClick="{{ goProjects }}" hint-size="150px,44px">Skip to projects</x-import>
+</div>
+<sc-if value="{{ extraHere.show }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ extraHere.collect }}" title="Click to reveal a hidden extra" style="align-self:flex-start;display:flex;align-items:center;gap:10px;background:var(--mustard-200);border:1.5px dashed var(--mustard-700);border-radius:2px;padding:8px 14px;cursor:pointer;transform:rotate(-1.5deg);font-family:var(--font-hand);font-size:20px;color:var(--ink-900);transition:transform 220ms var(--ease-paper)" style-hover="transform:rotate(-4deg) translateY(-1px)"><i class="{{ extraHere.iconClass }}" style="font-size:20px;color:var(--mustard-700)"></i>hidden extra: {{ extraHere.hint }}</button>
+</sc-if>
+</div>
+<div style="position:relative;min-height:440px">
+<div style="position:absolute;right:0;top:-12px;z-index:2">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Sticker" shape="burst" color="tomato" size="{{ 104 }}" tilt="{{ 12 }}" hint-size="104px,104px">Open to intern</x-import>
+</div>
+<div style="position:absolute;right:6%;bottom:40px;z-index:2">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Sticker" shape="oval" color="cobalt" size="{{ 64 }}" tilt="{{ -8 }}" hint-size="120px,64px">UX + Data</x-import>
+</div>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Photo" frame="vintage" ratio="4/5" tilt="{{ 3 }}" width="74%" src="assets/khang-portrait.jpg" alt="Khang Nguyen under cherry blossoms" placeholder="portrait of Khang" style="margin-left:16%" hint-size="74%,420px"></x-import>
+<div style="position:absolute;left:0;bottom:-10px">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.StickyNote" color="mustard" tilt="{{ -5 }}" width="{{ 200 }}" hint-size="200px,150px">listener, sketcher, spreadsheet person. also: bakes.</x-import>
+</div>
+</div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1.5px solid var(--ink-900);border-bottom:1.5px solid var(--ink-900);padding:12px 0;font-family:var(--font-mono);font-size:12px"><b style="letter-spacing:.08em">CONTENTS</b><span>✳ Read in order or jump around. Each page hides a small extra to find.</span></div>
+<sc-for list="{{ chapters }}" as="c" hint-placeholder-count="4">
+<button onClick="{{ c.go }}" style="width:100%;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:24px;align-items:center;text-align:left;background:none;border:none;border-bottom:1.5px solid var(--ink-900);padding:24px 0;cursor:pointer;transition:transform 220ms var(--ease-paper)" style-hover="transform:translateX(6px)">
+<span style="font-family:var(--font-display);font-size:52px;line-height:1;color:{{ c.color }}">{{ c.num }}</span>
+<span style="display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><span class="kn-h2" style="font-size:clamp(26px,3.2vw,36px)">{{ c.title }}</span><span style="flex:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg)"><i class="ph-fill ph-{{ c.icon }}" style="font-size:44px;line-height:1;color:{{ c.bg }};filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span></span>
+<span class="kn-body" style="max-width:640px">{{ c.summary }}</span>
+</span>
+<span style="display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase">Read <i class="ph-bold ph-arrow-right"></i></span>
+</button>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="01 About" style="display:flex;flex-direction:column;gap:64px;padding-top:48px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="kn-label" style="color:var(--tomato-700)">01 · About me</div>
+<h1 class="kn-h1" style="font-size:clamp(40px,5.2vw,64px)">Half of me asks how it feels. The other half checks the numbers.</h1>
+<p class="kn-prose" style="margin:0;max-width:520px">I'm Khang Nguyen, a Purdue student double majoring in UX Design and Business Analytics. I like the moment when an interview quote and a spreadsheet tell the same story. That's usually where the right design is hiding.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Tag" color="ink" hint-size="90px,26px">UX research</x-import>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Tag" color="cobalt" hint-size="90px,26px">Analytics</x-import>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Tag" color="sage" hint-size="90px,26px">Service design</x-import>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Tag" color="pink" hint-size="90px,26px">Human-feeling AI</x-import>
+</div>
+</div>
+<div style="display:flex;justify-content:center">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Photo" frame="polaroid" ratio="4/5" tilt="{{ 2 }}" width="min(100%, 360px)" tape="pink" src="assets/khang-portrait.jpg" alt="Khang Nguyen outdoors" caption="the author, in the field" placeholder="photo of Khang, outdoors" hint-size="360px,460px"></x-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="kn-label">Field observations</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px">
+<sc-for list="{{ traits }}" as="t" hint-placeholder-count="3">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.PaperCard" tone="{{ t.tone }}" tilt="{{ t.tilt }}" tape="{{ true }}" hint-size="100%,200px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="kn-label">{{ t.num }}</span><span style="flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;transform:rotate(6deg)"><i class="ph-fill ph-{{ t.icon }}" style="font-size:37px;line-height:1;color:{{ t.ic }};filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span></div>
+<span class="kn-h2" style="font-size:28px">{{ t.title }}</span>
+<span class="kn-body" style="color:var(--ink-900)">{{ t.body }}</span>
+</div>
+</x-import>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:40px;border-top:1.5px solid var(--ink-900);padding-top:48px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px 48px;align-items:end">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transform:rotate(-4deg)"><i class="ph-fill ph-eye" style="font-size:33px;line-height:1;color:var(--sky-500);filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span><span class="kn-label">Two lenses</span></div>
+<h2 class="kn-h2">I design for the user and the business.</h2>
+</div>
+<p class="kn-prose" style="margin:0;max-width:520px">A design can delight people and still fail if it solves a problem nobody pays for. So I ask both sets of questions before I commit to an idea.</p>
+</div>
+<div style="display:flex;gap:48px;flex-wrap:wrap;justify-content:center;align-items:flex-start">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.NoteList" title="User lens:" items="{{ userLens }}" tilt="{{ -2 }}" width="{{ 320 }}" hint-size="320px,250px"></x-import>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.NoteList" title="Business lens:" items="{{ bizLens }}" tilt="{{ 2 }}" width="{{ 320 }}" hint-size="320px,250px"></x-import>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px;border-top:1.5px solid var(--ink-900);padding-top:28px">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transform:rotate(9deg)"><i class="ph-fill ph-graduation-cap" style="font-size:33px;line-height:1;color:var(--mustard-500);filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span><span class="kn-label">Studying</span></span><span class="kn-h2" style="font-size:24px">BS UX Design + BS Business Analytics, Purdue · Class of 2029</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transform:rotate(-6deg)"><i class="ph-fill ph-heart" style="font-size:33px;line-height:1;color:var(--pink-400);filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span><span class="kn-label">Drawn to</span></span><span class="kn-h2" style="font-size:24px">Research, service design, behavioural economics</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transform:rotate(4deg)"><i class="ph-fill ph-binoculars" style="font-size:33px;line-height:1;color:var(--sage-500);filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span><span class="kn-label">Looking for</span></span><span class="kn-h2" style="font-size:24px">Internships &amp; roles in UX and product</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;border-top:1.5px solid var(--ink-900);padding-top:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transform:rotate(-6deg)"><i class="ph-fill ph-briefcase" style="font-size:33px;line-height:1;color:var(--cobalt-500);filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span><span class="kn-label">My experience</span></div>
+<h2 class="kn-h2">Where else I've been taking notes.</h2>
+</div>
+<div style="border-top:1.5px solid var(--ink-900)">
+<sc-for list="{{ experience }}" as="x" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px 32px;padding:20px 0;border-bottom:1.5px solid var(--ink-900);align-items:baseline">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:{{ x.color }}">{{ x.dates }}</span>
+<span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="kn-h3" style="font-size:24px">{{ x.org }}</span><sc-if value="{{ x.project }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Tag" color="mustard" hint-size="70px,24px">Project</x-import></sc-if></span>
+<span class="kn-label">{{ x.role }}</span>
+</div>
+<p class="kn-body" style="margin:0;color:var(--ink-900);max-width:560px">{{ x.body }}</p>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ extraHere.show }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ extraHere.collect }}" title="Click to reveal a hidden extra" style="align-self:flex-start;display:flex;align-items:center;gap:10px;background:var(--mustard-200);border:1.5px dashed var(--mustard-700);border-radius:2px;padding:8px 14px;cursor:pointer;transform:rotate(-1.5deg);font-family:var(--font-hand);font-size:20px;color:var(--ink-900);transition:transform 220ms var(--ease-paper)" style-hover="transform:rotate(-4deg) translateY(-1px)"><i class="{{ extraHere.iconClass }}" style="font-size:20px;color:var(--mustard-700)"></i>hidden extra: {{ extraHere.hint }}</button>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ isProjects }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="02 Projects" style="display:flex;flex-direction:column;gap:40px;padding-top:48px">
+<div style="display:flex;flex-direction:column;gap:18px;max-width:780px">
+<div class="kn-label" style="color:var(--tomato-700)">02 · Projects</div>
+<h1 class="kn-h1" style="font-size:clamp(40px,5.2vw,64px)">Three places I went to listen, and what I built after.</h1>
+<p class="kn-prose" style="margin:0">A non-profit, a research consultancy and an insurance company. Open any one to see how I got there.</p>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1.5px solid var(--ink-900);border-bottom:1.5px solid var(--ink-900);padding:12px 0;font-family:var(--font-mono);font-size:12px"><b style="letter-spacing:.08em">THE INDEX</b><span>✳ No favourites. Officially.</span></div>
+<sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+<article onClick="{{ p.go }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px;padding:32px 0;border-bottom:1.5px solid var(--ink-900);cursor:pointer;align-items:center;transition:transform 220ms var(--ease-paper)" style-hover="transform:translateY(-2px)">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Photo" ratio="{{ p.listRatio }}" src="{{ p.heroSrc }}" alt="{{ p.name }}" tilt="{{ p.tilt }}" tape="{{ p.tape }}" placeholder="{{ p.imageHint }}" hint-size="100%,220px"></x-import>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-family:var(--font-mono);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em"><span style="font-family:var(--font-display);font-size:36px;font-weight:400;line-height:1;color:{{ p.color }}">{{ p.num }}</span><span style="display:flex;align-items:center;gap:4px"><i class="ph-fill ph-map-pin"></i>{{ p.client }}</span></div>
+<h2 class="kn-hero" style="font-size:clamp(38px,4.4vw,52px)">{{ p.name }}</h2>
+<p class="kn-body" style="margin:0;max-width:520px">{{ p.summary }}</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{ p.tags }}" as="tg" hint-placeholder-count="3">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Tag" color="{{ tg.color }}" hint-size="90px,26px">{{ tg.label }}</x-import>
+</sc-for>
+</div>
+<span style="display:flex;align-items:center;gap:8px;margin-top:8px;font-family:var(--font-mono);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px">Read the field notes <i class="ph-bold ph-arrow-right"></i></span>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ extraHere.show }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ extraHere.collect }}" title="Click to reveal a hidden extra" style="align-self:flex-start;display:flex;align-items:center;gap:10px;background:var(--mustard-200);border:1.5px dashed var(--mustard-700);border-radius:2px;padding:8px 14px;cursor:pointer;transform:rotate(-1.5deg);font-family:var(--font-hand);font-size:20px;color:var(--ink-900);transition:transform 220ms var(--ease-paper)" style-hover="transform:rotate(-4deg) translateY(-1px)"><i class="{{ extraHere.iconClass }}" style="font-size:20px;color:var(--mustard-700)"></i>hidden extra: {{ extraHere.hint }}</button>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="02 Project detail" style="display:flex;flex-direction:column;gap:64px">
+<div style="position:sticky;top:66px;z-index:20;background:var(--tex-noise),var(--paper-100);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0;border-bottom:1.5px dashed var(--ink-300)">
+<button onClick="{{ goProjects }}" style="display:flex;align-items:center;gap:8px;background:none;border:none;padding:6px 0;cursor:pointer;font-family:var(--font-mono);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase" style-hover="color:var(--tomato-700)"><i class="ph-bold ph-arrow-left"></i>All projects</button>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{ switcher }}" as="s" hint-placeholder-count="3">
+<button onClick="{{ s.go }}" style="display:flex;align-items:center;gap:8px;background:{{ s.bg }};border:1.5px solid var(--ink-900);border-radius:2px;padding:6px 12px;cursor:pointer;font-family:var(--font-mono);font-size:12px;font-weight:700;box-shadow:{{ s.shadow }};transition:transform 120ms" style-hover="transform:translateY(-1px)"><span style="font-family:var(--font-display);font-size:18px;font-weight:400;line-height:1">{{ s.num }}</span>{{ s.short }}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="kn-label" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="color:{{ cur.color }}">Project {{ cur.num }}</span><span>·</span><span>{{ cur.client }}</span></div>
+<h1 class="kn-hero" style="font-size:clamp(56px,7.6vw,100px)">{{ cur.name }}</h1>
+<p class="kn-prose" style="margin:0;max-width:500px;font-size:18px">{{ cur.summary }}</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{ cur.tags }}" as="tg" hint-placeholder-count="3">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Tag" color="{{ tg.color }}" hint-size="90px,26px">{{ tg.label }}</x-import>
+</sc-for>
+</div>
+</div>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Photo" frame="polaroid" ratio="{{ cur.listRatio }}" src="{{ cur.heroSrc }}" alt="{{ cur.name }}" tilt="{{ 2 }}" tape="{{ cur.tape }}" caption="{{ cur.heroCaption }}" placeholder="{{ cur.imageHint }}" hint-size="100%,380px"></x-import>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1.5px;background:var(--ink-900);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard)">
+<sc-for list="{{ cur.meta }}" as="m" hint-placeholder-count="4">
+<div style="background:var(--paper-50);padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;align-items:center;gap:8px"><i class="ph-fill ph-{{ m.icon }}" style="font-size:24px;line-height:1;color:{{ m.color }};transform:rotate(-6deg);filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i><span class="kn-label">{{ m.k }}</span></span>
+<span class="kn-body" style="color:var(--ink-900)">{{ m.v }}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transform:rotate(-10deg)"><i class="ph-fill ph-warning-circle" style="font-size:33px;line-height:1;color:var(--tomato-500);filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span><span class="kn-label">01 · The problem</span></div>
+<h2 class="kn-h2">{{ cur.problemTitle }}</h2>
+<sc-if value="{{ cur.noProblemPoints }}" hint-placeholder-val="{{ false }}"><p class="kn-prose" style="margin:0">{{ cur.problem }}</p></sc-if>
+<sc-if value="{{ cur.hasProblemPoints }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ cur.problemPoints }}" as="pt" hint-placeholder-count="3">
+<div class="kn-prose" style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;margin:0"><i class="ph-fill ph-{{ pt.icon }}" style="font-size:20px;line-height:1;margin-top:3px;color:{{ pt.color }};transform:rotate(-12deg);filter:drop-shadow(1.2px 0 0 #fff) drop-shadow(-1.2px 0 0 #fff) drop-shadow(0 1.2px 0 #fff) drop-shadow(0 -1.2px 0 #fff) drop-shadow(0 0 .5px var(--ink-900)) drop-shadow(1.5px 2px 0 rgba(26,24,20,.28))"></i><span><b style="color:var(--ink-900)">{{ pt.b }}</b> {{ pt.t }}</span></div>
+</sc-for>
+</div></sc-if>
+</div>
+<div style="display:flex;justify-content:center">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.StickyNote" color="{{ cur.sticky }}" tilt="{{ -3 }}" width="{{ 260 }}" hint-size="260px,180px">{{ cur.question }}<sc-if value="{{ cur.hasQuoteBy }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;font-size:.8em;text-align:right">— {{ cur.quoteBy }}</div></sc-if></x-import>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:720px">
+<div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transform:rotate(7deg)"><i class="ph-fill ph-chart-line-up" style="font-size:33px;line-height:1;color:var(--mustard-500);filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span><span class="kn-label">02 · The business lens</span></div>
+<h2 class="kn-h2">Was it worth solving, and was this the right fix?</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
+<sc-for list="{{ cur.biz }}" as="b" hint-placeholder-count="3">
+<div style="background:var(--paper-50);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard);padding:22px;display:flex;flex-direction:column;gap:10px;transform:rotate({{ b.tilt }})">
+<div style="display:flex;align-items:center;gap:10px"><i class="ph-fill ph-{{ b.icon }}" style="font-size:30px;line-height:1;color:{{ b.color }};transform:rotate(-6deg);filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i><span class="kn-label">{{ b.q }}</span></div>
+<span class="kn-body" style="color:var(--ink-900)">{{ b.a }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg)"><i class="ph-fill ph-path" style="font-size:33px;line-height:1;color:var(--cobalt-500);filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span><span class="kn-label">03 · How I got there</span></div>
+<h2 class="kn-h2" style="margin:12px 0 24px">My process, and what I was thinking at each step.</h2>
+<sc-for list="{{ cur.steps }}" as="st" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 32px;align-items:start;border-top:1.5px solid var(--ink-900);padding:32px 0">
+<div style="grid-column:1/-1;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;gap:14px"><span style="font-family:var(--font-display);font-size:44px;line-height:1;color:{{ cur.color }}">{{ st.n }}</span><span style="display:flex;align-items:center;gap:8px"><span style="flex:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center;transform:rotate(6deg)"><i class="ph-fill ph-{{ st.icon }}" style="font-size:29px;line-height:1;color:{{ st.bg }};filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span><span class="kn-label">{{ st.phase }}</span></span><sc-if value="{{ st.mine }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;transform:rotate(-3deg)"><x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Tag" color="mustard" hint-size="80px,26px">✳ My work</x-import></span></sc-if></div>
+<h3 class="kn-h2" style="font-size:clamp(26px,3vw,34px);margin:0;max-width:24ch;text-wrap:balance">{{ st.title }}</h3>
+<sc-if value="{{ st.noPoints }}" hint-placeholder-val="{{ false }}"><p class="kn-prose" style="margin:0">{{ st.body }}</p></sc-if>
+<sc-if value="{{ st.hasPoints }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px 36px">
+<sc-for list="{{ st.points }}" as="pt" hint-placeholder-count="3">
+<div class="kn-prose" style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;margin:0;align-content:start;border-top:1.5px dashed var(--ink-300);padding-top:12px"><i class="ph-fill ph-{{ pt.icon }}" style="font-size:20px;line-height:1;margin-top:3px;color:{{ pt.color }};transform:rotate(-12deg);filter:drop-shadow(1.2px 0 0 #fff) drop-shadow(-1.2px 0 0 #fff) drop-shadow(0 1.2px 0 #fff) drop-shadow(0 -1.2px 0 #fff) drop-shadow(0 0 .5px var(--ink-900)) drop-shadow(1.5px 2px 0 rgba(26,24,20,.28))"></i><span><b style="color:var(--ink-900)">{{ pt.b }}</b> {{ pt.t }}</span></div>
+</sc-for>
+</div></sc-if>
+</div>
+<div style="grid-column:1/-1;display:flex;flex-direction:column;gap:16px;align-items:center">
+<sc-if value="{{ st.noShots }}" hint-placeholder-val="{{ false }}">
+<div style="width:100%;max-width:560px"><x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Photo" ratio="16/9" tilt="{{ st.tilt }}" tape="{{ st.tape }}" placeholder="{{ st.img }}" hint-size="100%,200px"></x-import></div>
+</sc-if>
+<div style="font-family:var(--font-hand);font-size:24px;line-height:1.25;color:var(--ink-900);display:flex;align-items:center;gap:10px;background:var(--mustard-200);padding:12px 16px;transform:rotate(-0.4deg);max-width:100%;text-wrap:pretty"><i class="ph-bold ph-arrow-bend-down-right" style="font-size:20px;flex:none"></i><span>{{ st.thinking }}</span></div>
+</div>
+<sc-if value="{{ st.hasShots }}" hint-placeholder-val="{{ false }}">
+<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,{{ st.shotMin }}),1fr));gap:40px 36px;align-items:start;padding:8px 4px 0">
+<sc-for list="{{ st.shots }}" as="sh" hint-placeholder-count="2">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Photo" frame="polaroid" src="{{ sh.src }}" alt="{{ sh.cap }}" ratio="{{ sh.ratio }}" tilt="{{ sh.tilt }}" tape="{{ sh.tape }}" caption="{{ sh.cap }}" hint-size="100%,340px"></x-import>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ st.hasAffinity }}" hint-placeholder-val="{{ false }}">
+<div class="kn-grid" style="grid-column:1/-1;border:1.5px solid var(--ink-900);box-shadow:var(--shadow-paper);padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:24px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 36px">
+<sc-for list="{{ st.affinity.cols }}" as="col" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:10px">
+<i class="ph-fill ph-{{ col.icon }}" style="font-size:28px;color:{{ col.color }}"></i>
+<span class="kn-h3" style="font-size:24px">{{ col.label }}</span>
+</div>
+<sc-for list="{{ col.clusters }}" as="cl" hint-placeholder-count="3">
+<div style="background:{{ cl.bg }};box-shadow:var(--shadow-paper);padding:16px 18px;display:flex;flex-direction:column;gap:10px;transform:rotate({{ cl.tilt }})">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+<span class="kn-h3" style="font-size:20px">{{ cl.title }}</span>
+<span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-700)">{{ cl.src }}</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ cl.notes }}" as="nt" hint-placeholder-count="3">
+<span style="background:var(--paper-50);border:1.5px solid var(--ink-900);border-radius:2px;padding:4px 8px;font-family:var(--font-mono);font-size:13px;color:var(--ink-900)">→ {{ nt }}</span>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;background:var(--ink-900);color:var(--paper-50);padding:16px 20px">
+<span class="kn-hero" style="font-size:clamp(34px,5vw,52px);line-height:.95;color:var(--paper-50)">{{ st.affinity.verdict }}</span>
+<span class="kn-hand" style="font-size:20px;line-height:1.25;color:var(--mustard-400);flex:1 1 260px;text-wrap:pretty">{{ st.affinity.service }}</span>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ st.hasSurvey }}" hint-placeholder-val="{{ false }}">
+<div class="kn-grid" style="grid-column:1/-1;border:1.5px solid var(--ink-900);box-shadow:var(--shadow-paper);padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1.5px solid var(--ink-900);padding-bottom:12px">
+<span class="kn-h3" style="font-size:24px">{{ st.survey.title }}</span>
+<span class="kn-hand" style="font-size:20px;color:var(--ink-700)">{{ st.survey.note }}</span>
+</div>
+<sc-for list="{{ st.survey.rows }}" as="r" hint-placeholder-count="5">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px 28px;align-items:center">
+<div style="display:flex;align-items:baseline;gap:14px">
+<div style="display:flex;flex-direction:column;flex:none;width:96px"><span class="kn-hero" style="font-size:56px;line-height:.9;color:{{ r.color }}">{{ r.big }}</span><span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-700)">{{ r.side }}</span></div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<span class="kn-body" style="color:var(--ink-700);font-weight:400;text-wrap:pretty">“{{ r.q }}”</span>
+<span class="kn-hand" style="font-size:22px;line-height:1.2;color:var(--ink-900)">{{ r.find }}</span>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;height:34px;border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard);background:var(--paper-50);overflow:hidden">
+<sc-for list="{{ r.segs }}" as="s" hint-placeholder-count="5">
+<div title="{{ s.label }}: {{ s.pct }}" style="width:{{ s.w }};background:{{ s.bg }};border-right:1.5px solid var(--ink-900);flex:none"></div>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--ink-500)"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+</div>
+</div>
+</sc-for>
+<div style="display:flex;flex-wrap:wrap;gap:8px 16px;border-top:1.5px solid var(--ink-900);padding-top:12px">
+<sc-for list="{{ st.survey.legend }}" as="lg" hint-placeholder-count="8">
+<span style="display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;color:var(--ink-900)"><span style="width:14px;height:14px;border:1.5px solid var(--ink-900);background:{{ lg.bg }}"></span>{{ lg.label }}</span>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;padding-top:8px">
+<sc-for list="{{ st.survey.quotes }}" as="qt" hint-placeholder-count="2">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.StickyNote" color="{{ qt.color }}" tilt="{{ qt.tilt }}" width="100%" hint-size="100%,140px"><span style="display:flex;flex-direction:column;gap:10px"><span style="font-size:26px;line-height:1.2">“{{ qt.q }}”</span><span style="font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase">— {{ qt.by }}</span><span style="font-family:var(--font-mono);font-size:13px;line-height:1.4;border-top:1.5px dashed currentColor;padding-top:8px">{{ qt.note }}</span></span></x-import>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ st.hasStats }}" hint-placeholder-val="{{ false }}">
+<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;padding:4px">
+<sc-for list="{{ st.stats }}" as="k" hint-placeholder-count="3">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.StatCard" value="{{ k.value }}" label="{{ k.label }}" note="{{ k.note }}" color="{{ k.color }}" tilt="{{ k.tilt }}" hint-size="100%,130px"></x-import>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ st.hasThemes }}" hint-placeholder-val="{{ false }}">
+<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px">
+<sc-for list="{{ st.themes }}" as="th" hint-placeholder-count="4">
+<div style="background:var(--paper-50);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard);padding:18px;display:flex;flex-direction:column;gap:8px">
+<i class="ph-fill ph-{{ th.icon }}" style="font-size:30px;line-height:1;color:{{ th.color }};filter:drop-shadow(1.4px 0 0 #fff) drop-shadow(-1.4px 0 0 #fff) drop-shadow(0 1.4px 0 #fff) drop-shadow(0 -1.4px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(1.5px 2px 0 rgba(26,24,20,.28))"></i>
+<span class="kn-h3" style="font-size:21px">{{ th.title }}</span>
+<span class="kn-body" style="color:var(--ink-900)">{{ th.text }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ st.hasOpps }}" hint-placeholder-val="{{ false }}">
+<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;align-items:stretch">
+<div style="background:var(--tex-noise),var(--sage-200);border:1.5px solid var(--ink-900);padding:20px;display:flex;flex-direction:column;gap:10px;transform:rotate(-0.6deg)">
+<span class="kn-label" style="color:var(--sage-700)">Opportunities</span>
+<sc-for list="{{ st.opps }}" as="o" hint-placeholder-count="4"><div class="kn-body" style="display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;color:var(--ink-900)"><i class="ph-bold ph-check" style="margin-top:3px;color:var(--sage-700)"></i><span>{{ o }}</span></div></sc-for>
+</div>
+<div style="background:var(--tex-noise),var(--tomato-200);border:1.5px solid var(--ink-900);padding:20px;display:flex;flex-direction:column;gap:10px;transform:rotate(0.6deg)">
+<span class="kn-label" style="color:var(--tomato-700)">Barriers</span>
+<sc-for list="{{ st.bars }}" as="o" hint-placeholder-count="4"><div class="kn-body" style="display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;color:var(--ink-900)"><i class="ph-bold ph-x" style="margin-top:3px;color:var(--tomato-700)"></i><span>{{ o }}</span></div></sc-for>
+</div>
+<div style="background:var(--paper-50);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard);padding:20px;display:flex;flex-direction:column;gap:10px">
+<span class="kn-label">So we picked 4 use cases</span>
+<sc-for list="{{ st.picks }}" as="u" hint-placeholder-count="4">
+<sc-if value="{{ u.mine }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--mustard-400);border:1.5px solid var(--ink-900);padding:8px 10px;font-family:var(--font-mono);font-weight:700;font-size:14px"><span>{{ u.name }}</span><span style="font-family:var(--font-hand);font-weight:400;font-size:18px">← mine</span></div></sc-if>
+<sc-if value="{{ u.other }}" hint-placeholder-val="{{ true }}"><div style="border:1.5px dashed var(--ink-500);padding:8px 10px;font-family:var(--font-mono);font-size:14px">{{ u.name }}</div></sc-if>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ st.hasStages }}" hint-placeholder-val="{{ false }}">
+<div style="grid-column:1/-1;background:var(--tex-grid),var(--paper-50);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-paper);padding:24px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="kn-label">KLI research workflow · where AI fits</span><span style="display:flex;gap:14px;flex-wrap:wrap;font-family:var(--font-mono);font-size:12px"><span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;background:var(--mustard-400);border:1.5px solid var(--ink-900)"></span>my use case</span><span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border:1.5px dashed var(--ink-500)"></span>team use case</span></span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:18px">
+<sc-for list="{{ st.stages }}" as="sg" hint-placeholder-count="6">
+<div style="display:flex;flex-direction:column;gap:10px;border-top:2px dashed var(--ink-500);padding-top:14px">
+<span style="width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink-900);background:var(--cobalt-500);color:var(--paper-50);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:24px;margin-top:-36px">{{ sg.n }}</span>
+<span class="kn-label" style="color:var(--ink-900)">{{ sg.label }}</span>
+<sc-for list="{{ sg.uses }}" as="u" hint-placeholder-count="1">
+<sc-if value="{{ u.mine }}" hint-placeholder-val="{{ false }}"><span style="background:var(--mustard-400);border:1.5px solid var(--ink-900);padding:6px 8px;font-family:var(--font-mono);font-weight:700;font-size:12px">✳ {{ u.name }}</span></sc-if>
+<sc-if value="{{ u.other }}" hint-placeholder-val="{{ true }}"><span style="background:var(--paper-50);border:1.5px dashed var(--ink-500);padding:6px 8px;font-family:var(--font-mono);font-size:12px">{{ u.name }}</span></sc-if>
+</sc-for>
+<sc-if value="{{ sg.hasBarrier }}" hint-placeholder-val="{{ false }}"><span style="font-family:var(--font-hand);font-size:18px;line-height:1.15;color:var(--tomato-700)">! {{ sg.barrier }}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ st.hasConcept }}" hint-placeholder-val="{{ false }}">
+<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px">
+<sc-for list="{{ st.concept }}" as="cc" hint-placeholder-count="4">
+<sc-if value="{{ cc.mine }}" hint-placeholder-val="{{ false }}">
+<div style="background:var(--tex-noise),var(--mustard-200);border:2px solid var(--ink-900);box-shadow:var(--shadow-hard);padding:18px;display:flex;flex-direction:column;gap:10px">
+<span style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span class="kn-h3" style="font-size:21px">{{ cc.name }}</span><span style="font-family:var(--font-hand);font-size:18px;color:var(--mustard-700)">my use case</span></span>
+<div class="kn-body" style="display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;color:var(--ink-900)"><i class="ph-bold ph-plus" style="margin-top:3px;color:var(--sage-700)"></i><span>{{ cc.pro }}</span></div>
+<div class="kn-body" style="display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;color:var(--ink-900)"><i class="ph-bold ph-minus" style="margin-top:3px;color:var(--tomato-700)"></i><span>{{ cc.con }}</span></div>
+<div style="font-family:var(--font-hand);font-size:19px;line-height:1.2;display:flex;gap:6px;border-top:1.5px dashed var(--ink-300);padding-top:8px"><i class="ph-bold ph-arrow-bend-down-right" style="margin-top:3px"></i><span>{{ cc.fix }}</span></div>
+</div>
+</sc-if>
+<sc-if value="{{ cc.other }}" hint-placeholder-val="{{ true }}">
+<div style="background:var(--paper-50);border:1.5px solid var(--ink-900);padding:18px;display:flex;flex-direction:column;gap:10px">
+<span class="kn-h3" style="font-size:21px">{{ cc.name }}</span>
+<div class="kn-body" style="display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;color:var(--ink-900)"><i class="ph-bold ph-plus" style="margin-top:3px;color:var(--sage-700)"></i><span>{{ cc.pro }}</span></div>
+<div class="kn-body" style="display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;color:var(--ink-900)"><i class="ph-bold ph-minus" style="margin-top:3px;color:var(--tomato-700)"></i><span>{{ cc.con }}</span></div>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ st.hasAb }}" hint-placeholder-val="{{ false }}">
+<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px">
+<sc-for list="{{ st.ab.versions }}" as="v" hint-placeholder-count="2">
+<div style="background:var(--tex-noise),var(--paper-50);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard);padding:20px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:14px"><span style="width:52px;height:52px;flex:none;background:{{ v.bg }};border:1.5px solid var(--ink-900);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:38px;line-height:1;color:var(--paper-50);transform:rotate(-3deg)">{{ v.tag }}</span><div style="display:flex;flex-direction:column;gap:2px"><span class="kn-h3" style="font-size:24px">{{ v.name }}</span><span class="kn-hand" style="font-size:19px;color:var(--ink-700)">{{ v.desc }}</span></div></div>
+<sc-if value="{{ v.hasEmbed }}" hint-placeholder-val="{{ false }}"><div style="position:relative;aspect-ratio:4/5;border:1.5px solid var(--ink-900);overflow:hidden;background:{{ v.frameBg }}"><iframe src="{{ v.embed }}" title="{{ v.name }} mascot, interactive 3D" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><span class="kn-hand" style="font-size:18px;color:var(--tomato-700);margin-top:-8px">↑ live! drag it, tap it</span></sc-if>
+<sc-if value="{{ v.noEmbed }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Photo" ratio="4/5" placeholder="{{ v.placeholder }}" hint-size="100%,400px"></x-import></sc-if>
+<div style="display:flex;flex-direction:column;gap:10px;border-top:1.5px solid var(--ink-900);padding-top:14px">
+<sc-for list="{{ v.scores }}" as="s" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,140px) 34px;gap:10px;align-items:center"><span class="kn-body" style="color:var(--ink-900)">{{ s.label }}</span><span style="position:relative;height:14px;border:1.5px solid var(--ink-900);background:var(--paper-100)"><span style="position:absolute;top:0;bottom:0;left:0;width:{{ s.w }};background:{{ v.bg }}"></span></span><span style="font-family:var(--font-mono);font-weight:700;font-size:15px;text-align:right">{{ s.v }}</span></div>
+</sc-for>
+<span style="font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-700)">avg. of 3 people · 1–5 scale</span>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ st.hasLimits }}" hint-placeholder-val="{{ false }}">
+<div style="grid-column:1/-1;background:var(--tex-noise),var(--paper-50);border:2px dashed var(--tomato-700);padding:20px 22px;display:flex;flex-direction:column;gap:14px">
+<span class="kn-label" style="color:var(--tomato-700)">Limitations</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 28px">
+<sc-for list="{{ st.limits }}" as="lm" hint-placeholder-count="3">
+<div style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start"><i class="ph-bold ph-{{ lm.icon }}" style="font-size:24px;color:var(--tomato-700);margin-top:2px"></i><span style="display:flex;flex-direction:column;gap:2px"><span class="kn-body" style="font-weight:700;color:var(--ink-900)">{{ lm.b }}</span><span class="kn-body" style="color:var(--ink-700);text-wrap:pretty">{{ lm.t }}</span></span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ st.hasQuotes }}" hint-placeholder-val="{{ false }}">
+<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;padding-top:8px">
+<sc-for list="{{ st.quotes }}" as="qt" hint-placeholder-count="2">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.StickyNote" color="{{ qt.color }}" tilt="{{ qt.tilt }}" width="100%" hint-size="100%,140px"><span style="display:flex;flex-direction:column;gap:10px"><span style="font-size:26px;line-height:1.2">“{{ qt.q }}”</span><span style="font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase">— {{ qt.by }}</span><span style="font-family:var(--font-mono);font-size:13px;line-height:1.4;border-top:1.5px dashed currentColor;padding-top:8px">{{ qt.note }}</span></span></x-import>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ st.hasResults }}" hint-placeholder-val="{{ false }}">
+<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;align-items:stretch">
+<div style="background:var(--tex-noise),var(--sage-200);border:2px solid var(--ink-900);box-shadow:var(--shadow-hard);padding:24px;display:flex;flex-direction:column;justify-content:center;gap:6px;transform:rotate(-0.8deg)">
+<span class="kn-hero" style="font-size:clamp(88px,10vw,128px);line-height:.85;color:var(--sage-700)">{{ st.results.big }}</span>
+<span class="kn-h3" style="font-size:22px;color:var(--ink-900);text-wrap:pretty">{{ st.results.label }}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;justify-content:center">
+<sc-for list="{{ st.results.wins }}" as="w" hint-placeholder-count="2">
+<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;border-bottom:1.5px solid var(--ink-900);padding-bottom:14px">
+<span style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink-900);background:{{ w.color }};color:var(--paper-50);display:flex;align-items:center;justify-content:center;font-size:20px"><i class="ph-bold ph-{{ w.icon }}"></i></span>
+<span style="display:flex;flex-direction:column;gap:2px"><span class="kn-body" style="font-weight:700;color:var(--ink-900)">{{ w.b }}</span><span class="kn-body" style="color:var(--ink-700);text-wrap:pretty">{{ w.t }}</span></span>
+</div>
+</sc-for>
+<span class="kn-hand" style="font-size:30px;color:var(--tomato-700);transform:rotate(-1.5deg);align-self:flex-start">{{ st.results.verdict }}</span>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ st.isDeep }}" hint-placeholder-val="{{ false }}">
+<div style="grid-column:1/-1;background:var(--tex-noise),var(--paper-50);border:2px dashed var(--mustard-700);padding:clamp(16px,2.4vw,28px);display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:20px;background:var(--tex-noise),var(--mustard-200);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-paper);padding:clamp(18px,2.6vw,28px)">
+<div style="display:flex;align-items:center;gap:16px;border-bottom:1.5px solid var(--ink-900);padding-bottom:14px"><span style="width:60px;height:60px;flex:none;background:var(--mustard-500);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:44px;line-height:1;color:var(--ink-900);transform:rotate(-3deg)">A</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="kn-h2" style="font-size:clamp(24px,2.6vw,32px);line-height:1.1">How I worked</span><span class="kn-hand" style="font-size:20px;color:var(--ink-700)">research first, then KLI, then the process</span></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px">
+<sc-for list="{{ cur.deep.method }}" as="m" hint-placeholder-count="5">
+<div style="background:var(--paper-50);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard);padding:16px;display:flex;flex-direction:column;gap:8px">
+<span style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:var(--font-display);font-size:34px;line-height:1;color:var(--mustard-700)">{{ m.n }}</span><i class="ph-fill ph-{{ m.icon }}" style="font-size:28px;line-height:1;color:{{ m.color }};filter:drop-shadow(1.4px 0 0 #fff) drop-shadow(-1.4px 0 0 #fff) drop-shadow(0 1.4px 0 #fff) drop-shadow(0 -1.4px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(1.5px 2px 0 rgba(26,24,20,.28))"></i></span>
+<span class="kn-h3" style="font-size:20px">{{ m.title }}</span>
+<span class="kn-body" style="color:var(--ink-900)">{{ m.text }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="kn-label">Sources I read:</span>
+<sc-for list="{{ cur.deep.sources }}" as="src" hint-placeholder-count="5"><a href="{{ src.href }}" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:12px;border:1.5px solid var(--ink-900);background:var(--sky-200);padding:4px 8px;text-decoration:none">{{ src.label }} ↗</a></sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;background:var(--tex-noise),var(--pink-200);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-paper);padding:clamp(18px,2.6vw,28px)">
+<div style="display:flex;align-items:center;gap:16px;border-bottom:1.5px solid var(--ink-900);padding-bottom:14px"><span style="width:60px;height:60px;flex:none;background:var(--pink-400);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:44px;line-height:1;color:var(--ink-900);transform:rotate(-3deg)">B</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="kn-h2" style="font-size:clamp(24px,2.6vw,32px);line-height:1.1">What researchers told us → what I designed</span><span class="kn-hand" style="font-size:20px;color:var(--ink-700)">every design choice answers a need</span></div></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{ cur.deep.needs }}" as="nd" hint-placeholder-count="6">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 28px;align-items:center;border-bottom:1.5px dashed var(--ink-300);padding-bottom:14px">
+<div style="display:flex;align-items:center;gap:12px"><i class="ph-fill ph-{{ nd.icon }}" style="font-size:28px;line-height:1;color:{{ nd.color }};filter:drop-shadow(1.4px 0 0 #fff) drop-shadow(-1.4px 0 0 #fff) drop-shadow(0 1.4px 0 #fff) drop-shadow(0 -1.4px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(1.5px 2px 0 rgba(26,24,20,.28))"></i><span style="font-family:var(--font-hand);font-size:23px;line-height:1.15">"{{ nd.need }}"</span></div>
+<div class="kn-body" style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;color:var(--ink-900)"><i class="ph-bold ph-arrow-right" style="margin-top:3px;color:var(--tomato-500)"></i><span><b>{{ nd.b }}</b> {{ nd.t }}</span></div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;background:var(--tex-noise),var(--sage-200);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-paper);padding:clamp(18px,2.6vw,28px)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 40px;align-items:end">
+<div style="display:flex;align-items:center;gap:16px;border-bottom:1.5px solid var(--ink-900);padding-bottom:14px"><span style="width:60px;height:60px;flex:none;background:var(--sage-500);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:44px;line-height:1;color:var(--paper-50);transform:rotate(-3deg)">C</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="kn-h2" style="font-size:clamp(24px,2.6vw,32px);line-height:1.1">The process: who does what</span><span class="kn-hand" style="font-size:20px;color:var(--ink-700)">human sets the frame. AI fills it in. human checks.</span></div></div>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Meter" label="Human-led actions" value="{{ 7 }}" max="{{ 11 }}" segments="{{ 11 }}" color="var(--ink-900)" hint-size="100%,44px"></x-import>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px">
+<sc-for list="{{ cur.deep.lanes }}" as="ln" hint-placeholder-count="3">
+<div style="background:var(--tex-lined),var(--paper-50);border:1.5px solid var(--ink-900);padding:18px;display:flex;flex-direction:column;gap:10px">
+<span style="display:flex;align-items:baseline;gap:10px"><span style="font-family:var(--font-display);font-size:32px;line-height:1;color:var(--cobalt-500)">{{ ln.n }}</span><span class="kn-h3" style="font-size:20px">{{ ln.title }}</span></span>
+<sc-if value="{{ ln.note }}" hint-placeholder-val="{{ false }}"><span class="kn-hand" style="font-size:19px;line-height:1.25;color:var(--tomato-700);background:var(--mustard-200);padding:4px 8px;align-self:flex-start;transform:rotate(-0.6deg)">✳ {{ ln.note }}</span></sc-if>
+<sc-for list="{{ ln.actions }}" as="ac" hint-placeholder-count="3">
+<sc-if value="{{ ac.isH }}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;margin-right:24px;background:var(--paper-50);border:1.5px solid var(--ink-900);padding:8px"><span style="background:var(--ink-900);color:var(--paper-50);font-family:var(--font-mono);font-weight:700;font-size:12px;text-align:center;padding:4px 0">H</span><span class="kn-body" style="color:var(--ink-900)">{{ ac.t }}</span></div></sc-if>
+<sc-if value="{{ ac.isAI }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;margin-left:24px;background:var(--cobalt-200);border:1.5px dashed var(--cobalt-700);padding:8px"><span style="background:var(--cobalt-500);color:var(--paper-50);font-family:var(--font-mono);font-weight:700;font-size:12px;text-align:center;padding:4px 0">AI</span><span class="kn-body" style="color:var(--ink-900)">{{ ac.t }}</span></div></sc-if>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;background:var(--tex-noise),var(--sky-200);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-paper);padding:clamp(18px,2.6vw,28px)">
+<div style="display:flex;align-items:center;gap:16px;border-bottom:1.5px solid var(--ink-900);padding-bottom:14px"><span style="width:60px;height:60px;flex:none;background:var(--cobalt-500);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:44px;line-height:1;color:var(--paper-50);transform:rotate(-3deg)">D</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="kn-h2" style="font-size:clamp(24px,2.6vw,32px);line-height:1.1">One reusable Gemini prompt per step</span><span class="kn-hand" style="font-size:20px;color:var(--ink-700)">you give → you get, plus a guardrail</span></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px">
+<sc-for list="{{ cur.deep.prompts }}" as="pr" hint-placeholder-count="3">
+<div style="background:var(--paper-50);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard);padding:20px;display:flex;flex-direction:column;gap:12px;transform:rotate({{ pr.tilt }})">
+<span style="display:flex;justify-content:space-between;align-items:center"><span class="kn-label">Prompt {{ pr.n }}</span><i class="ph-fill ph-{{ pr.icon }}" style="font-size:28px;line-height:1;color:{{ pr.color }};filter:drop-shadow(1.4px 0 0 #fff) drop-shadow(-1.4px 0 0 #fff) drop-shadow(0 1.4px 0 #fff) drop-shadow(0 -1.4px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(1.5px 2px 0 rgba(26,24,20,.28))"></i></span>
+<span class="kn-h3" style="font-size:22px">{{ pr.title }}</span>
+<div style="display:flex;flex-direction:column;gap:4px"><span class="kn-label" style="color:var(--ink-500)">You give</span><span class="kn-body" style="color:var(--ink-900)">{{ pr.give }}</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="kn-label" style="color:var(--ink-500)">You get</span>
+<sc-for list="{{ pr.get }}" as="g" hint-placeholder-count="3"><div class="kn-body" style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:6px;color:var(--ink-900)"><i class="ph-bold ph-check" style="margin-top:3px;color:var(--sage-700)"></i><span>{{ g }}</span></div></sc-for>
+</div>
+<div style="font-family:var(--font-hand);font-size:19px;line-height:1.2;background:var(--pink-200);padding:8px 10px;transform:rotate(-1deg)">guardrail: {{ pr.guard }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;background:var(--tex-noise),var(--paper-200);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-paper);padding:clamp(18px,2.6vw,28px)">
+<div style="display:flex;align-items:center;gap:16px;border-bottom:1.5px solid var(--ink-900);padding-bottom:14px"><span style="width:60px;height:60px;flex:none;background:var(--tomato-500);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-hard);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:44px;line-height:1;color:var(--paper-50);transform:rotate(-3deg)">E</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="kn-h2" style="font-size:clamp(24px,2.6vw,32px);line-height:1.1">The working files</span><span class="kn-hand" style="font-size:20px;color:var(--ink-700)">my real notes + prompts</span></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px">
+<sc-for list="{{ cur.deep.files }}" as="sh" hint-placeholder-count="2">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Photo" frame="polaroid" src="{{ sh.src }}" alt="{{ sh.cap }}" ratio="{{ sh.ratio }}" tilt="{{ sh.tilt }}" tape="{{ sh.tape }}" caption="{{ sh.cap }}" hint-size="100%,300px"></x-import>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:start;border-top:1.5px solid var(--ink-900);padding-top:40px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transform:rotate(-4deg)"><i class="ph-fill ph-flag-banner" style="font-size:33px;line-height:1;color:var(--sage-500);filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span><span class="kn-label">04 · What came out of it</span></div>
+<h2 class="kn-h2">The outcome</h2>
+<sc-for list="{{ cur.outcomes }}" as="o" hint-placeholder-count="3">
+<div class="kn-prose" style="display:flex;gap:10px"><i class="ph-bold ph-check" style="margin-top:5px;color:var(--sage-700)"></i><span>{{ o }}</span></div>
+</sc-for>
+</div>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.PaperCard" tone="kraft" torn="{{ true }}" tilt="{{ 1 }}" hint-size="100%,200px">
+<div class="kn-label">05 · What I learned</div>
+<div class="kn-hand" style="font-size:28px;margin-top:10px">{{ cur.learned }}</div>
+</x-import>
+</div>
+
+<sc-if value="{{ extraHere.show }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ extraHere.collect }}" title="Click to reveal a hidden extra" style="align-self:flex-start;display:flex;align-items:center;gap:10px;background:var(--mustard-200);border:1.5px dashed var(--mustard-700);border-radius:2px;padding:8px 14px;cursor:pointer;transform:rotate(-1.5deg);font-family:var(--font-hand);font-size:20px;color:var(--ink-900);transition:transform 220ms var(--ease-paper)" style-hover="transform:rotate(-4deg) translateY(-1px)"><i class="{{ extraHere.iconClass }}" style="font-size:20px;color:var(--mustard-700)"></i>hidden extra: {{ extraHere.hint }}</button>
+</sc-if>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;border-top:1.5px solid var(--ink-900);padding-top:28px">
+<button onClick="{{ prevProject.go }}" style="display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--paper-50);border:1.5px solid var(--ink-900);padding:20px;cursor:pointer;transition:transform 120ms" style-hover="transform:translateY(-1px);box-shadow:var(--shadow-hard)">
+<span class="kn-label">← Previous project</span>
+<span class="kn-h3" style="font-size:28px">{{ prevProject.num }} · {{ prevProject.name }}</span>
+</button>
+<button onClick="{{ goProjects }}" style="display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;background:none;border:1.5px dashed var(--ink-500);padding:20px;cursor:pointer" style-hover="border-color:var(--ink-900)">
+<i class="ph-bold ph-squares-four" style="font-size:22px"></i>
+<span class="kn-label">Back to all projects</span>
+</button>
+<button onClick="{{ nextProject.go }}" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;text-align:right;background:var(--paper-50);border:1.5px solid var(--ink-900);padding:20px;cursor:pointer;transition:transform 120ms" style-hover="transform:translateY(-1px);box-shadow:var(--shadow-hard)">
+<span class="kn-label">Next project →</span>
+<span class="kn-h3" style="font-size:28px">{{ nextProject.num }} · {{ nextProject.name }}</span>
+</button>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isFun }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="03 Fun fact" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px;align-items:start;padding-top:48px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="kn-label" style="color:var(--tomato-700)">03 · Fun fact</div>
+<h1 class="kn-hero" style="font-size:clamp(56px,7vw,96px)">I baked almost every week this year.</h1>
+<p class="kn-prose" style="margin:0;max-width:480px">Most weeks ended with something in the oven. Baking is my favourite design problem: follow the recipe, taste, adjust, and try again on Sunday. Turns out it's pretty close to my day job.</p>
+<div style="position:relative;max-width:420px;margin-top:12px">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Photo" frame="polaroid" ratio="4/5" tilt="{{ -3 }}" tape="cream" caption="flan cake, sunday's bake" src="assets/bake-flan.png" alt="Homemade flan cake in a blue bowl" hint-size="100%,420px"></x-import>
+<div style="position:absolute;right:-16px;top:-20px">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Sticker" shape="burst" color="tomato" size="{{ 96 }}" tilt="{{ 10 }}" hint-size="96px,96px">~50 bakes</x-import>
+</div>
+</div>
+</div>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.PaperCard" tone="lined" tilt="{{ 1 }}" tape="pink" padding="{{ 36 }}" hint-size="100%,520px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;gap:12px" class="kn-label"><span>Recipe card</span><span>Serves: everyone nearby</span></div>
+<h2 class="kn-h2">Recipe for a good project</h2>
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ ingredients }}" as="i" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:90px 1fr;gap:12px;font-family:var(--font-mono);font-size:15px"><b style="color:var(--tomato-700)">{{ i.qty }}</b><span>{{ i.item }}</span></div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;border-top:1.5px solid var(--ink-900);padding-top:16px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:baseline"><span style="font-family:var(--font-display);font-size:30px;line-height:1;color:var(--cobalt-500)">{{ s.n }}</span><span class="kn-body" style="color:var(--ink-900)">{{ s.text }} <span style="font-family:var(--font-hand);font-size:19px;color:var(--tomato-700)">({{ s.ux }})</span></span></div>
+</sc-for>
+</div>
+<sc-if value="{{ extraHere.show }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ extraHere.collect }}" title="Click to reveal a hidden extra" style="align-self:flex-start;display:flex;align-items:center;gap:10px;background:var(--mustard-200);border:1.5px dashed var(--mustard-700);border-radius:2px;padding:8px 14px;cursor:pointer;transform:rotate(-1.5deg);font-family:var(--font-hand);font-size:20px;color:var(--ink-900);transition:transform 220ms var(--ease-paper)" style-hover="transform:rotate(-4deg) translateY(-1px)"><i class="{{ extraHere.iconClass }}" style="font-size:20px;color:var(--mustard-700)"></i>hidden extra: {{ extraHere.hint }}</button>
+</sc-if>
+</div>
+</x-import>
+</section>
+<section data-screen-label="03 Fun fact — economics" style="display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:56px;align-items:flex-start;margin-top:96px;border-top:1.5px solid var(--ink-900);padding-top:56px">
+<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div class="kn-label" style="color:var(--cobalt-700)">Fun fact no. 2</div>
+<h2 class="kn-hero" style="font-size:clamp(56px,7vw,96px)">I'm a nerd for how feelings move markets.</h2>
+<p class="kn-prose" style="margin:0;max-width:480px">Economics looks like charts, but underneath it's people guessing what other people will do. My econ classes taught me markets run on belief as much as numbers. Turns out interfaces do too.</p>
+<div style="position:relative;max-width:420px;margin-top:12px">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Photo" frame="polaroid" ratio="3/2" tilt="{{ 3 }}" tape="pink" caption="markets = feelings, in candlesticks" src="assets/econ-chart.jpg" alt="Stock market candlestick chart on a screen (Unsplash)" hint-size="100%,340px"></x-import>
+<div style="position:absolute;left:-16px;top:-20px">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Sticker" shape="burst" color="cobalt" size="{{ 96 }}" tilt="{{ -10 }}" hint-size="96px,96px">people &gt; charts</x-import>
+</div>
+</div>
+</div>
+<div style="flex:1 1 400px;min-width:0">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.PaperCard" tone="grid" tilt="{{ -1 }}" tape="blue" padding="{{ 36 }}" hint-size="100%,480px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;gap:12px" class="kn-label"><span>Translation guide</span><span>Markets → UX</span></div>
+<h2 class="kn-h2">What econ class taught my design brain</h2>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1.5px solid var(--ink-900)">
+<span class="kn-label" style="padding:10px 0;color:var(--cobalt-700)">In markets</span><span class="kn-label" style="padding:10px 0;color:var(--tomato-700)">In my designs</span>
+<sc-for list="{{ econ }}" as="e" hint-placeholder-count="4">
+<span class="kn-body" style="color:var(--ink-900);padding:12px 12px 12px 0;border-top:1.5px dashed var(--ink-300)">{{ e.market }}</span>
+<span style="font-family:var(--font-hand);font-size:21px;line-height:1.15;padding:10px 0;border-top:1.5px dashed var(--ink-300)">{{ e.ux }}</span>
+</sc-for>
+</div>
+</div>
+</x-import>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="04 Contact" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px;align-items:start;padding-top:48px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="kn-label" style="color:var(--tomato-700)">04 · Contact</div>
+<h1 class="kn-hero" style="font-size:clamp(56px,7vw,96px)">You made it to the end. Say hello?</h1>
+<p class="kn-prose" style="margin:0;max-width:460px">I'm open to internships, research roles, and conversations about people, data and design. I answer every note, usually within a couple of days.</p>
+<div style="display:flex;flex-direction:column;border-top:1.5px solid var(--ink-900)">
+<sc-for list="{{ links }}" as="l" hint-placeholder-count="4">
+<a href="{{ l.href }}" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1.5px solid var(--ink-900);text-decoration:none;transition:transform 220ms var(--ease-paper)" style-hover="transform:translateX(4px)">
+<span style="display:flex;align-items:center;gap:10px" class="kn-label"><span style="flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center;transform:rotate(9deg)"><i class="ph-fill ph-{{ l.icon }}" style="font-size:31px;line-height:1;color:{{ l.bg }};filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 0 .6px var(--ink-900)) drop-shadow(2px 3px 0 rgba(26,24,20,.28))"></i></span>{{ l.label }}</span>
+<span style="font-family:var(--font-mono);font-size:15px">{{ l.value }} ↗</span>
+</a>
+</sc-for>
+</div>
+<div style="display:flex;gap:14px;flex-wrap:wrap">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Button" variant="secondary" icon="file-text" onClick="{{ openResume }}" hint-size="200px,44px">View résumé</x-import>
+</div>
+</div>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.PaperCard" tone="paper" tilt="{{ -1 }}" tape="blue" padding="{{ 36 }}" hint-size="100%,460px">
+<sc-if value="{{ formOpen }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ sendForm }}" style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between" class="kn-label"><span>Postcard</span><span>To: Khang</span></div>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Input" label="Your name" required="{{ true }}" placeholder="Jordan from Acme" hint-size="100%,64px"></x-import>
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Input" label="Email" type="email" required="{{ true }}" placeholder="jordan@acme.com" hint-size="100%,64px"></x-import>
+<label style="display:flex;flex-direction:column;gap:6px"><span class="kn-label">Message</span><textarea rows="5" required="required" style="background:var(--tex-lined),var(--paper-50);border:1.5px solid var(--ink-900);border-radius:2px;padding:4px 10px;line-height:26px;outline:none;resize:vertical;font-family:var(--font-hand);font-size:20px" style-focus="box-shadow:0 0 0 2px var(--cobalt-500)"></textarea></label>
+<div><x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Button" type="submit" icon-right="paper-plane-tilt" hint-size="180px,44px">Send postcard</x-import></div>
+</form>
+</sc-if>
+<sc-if value="{{ formSent }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;padding:30px 0;text-align:center;align-items:center">
+<x-import component-from-global-scope="KhangNguyenFieldNotesDS_50c6ee.Sticker" shape="circle" color="sage" size="{{ 90 }}" tilt="{{ -8 }}" hint-size="90px,90px">Sent!</x-import>
+<span class="kn-h2">Your postcard is on its way.</span>
+<span class="kn-body">Thank you for walking the whole trail. I'll write back soon.</span>
+</div>
+</sc-if>
+<sc-if value="{{ extraHere.show }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ extraHere.collect }}" title="Click to reveal a hidden extra" style="align-self:flex-start;display:flex;align-items:center;gap:10px;background:var(--mustard-200);border:1.5px dashed var(--mustard-700);border-radius:2px;padding:8px 14px;cursor:pointer;transform:rotate(-1.5deg);font-family:var(--font-hand);font-size:20px;color:var(--ink-900);transition:transform 220ms var(--ease-paper)" style-hover="transform:rotate(-4deg) translateY(-1px)"><i class="{{ extraHere.iconClass }}" style="font-size:20px;color:var(--mustard-700)"></i>hidden extra: {{ extraHere.hint }}</button>
+</sc-if>
+</x-import>
+</section>
+</sc-if>
+
+<sc-if value="{{ showChapterNav }}" hint-placeholder-val="{{ false }}">
+<nav style="margin-top:96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;border-top:1.5px solid var(--ink-900);padding-top:24px">
+<button onClick="{{ goPrev }}" style="display:flex;flex-direction:column;gap:4px;text-align:left;background:none;border:none;padding:8px 0;cursor:pointer" style-hover="color:var(--tomato-700)">
+<span class="kn-label">← Previous page</span>
+<span class="kn-h2" style="font-size:28px">{{ prevLabel }}</span>
+</button>
+<button onClick="{{ goNext }}" style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;text-align:right;background:none;border:none;padding:8px 0;cursor:pointer" style-hover="color:var(--tomato-700)">
+<span class="kn-label">Next page →</span>
+<span class="kn-h2" style="font-size:28px">{{ nextLabel }}</span>
+</button>
+</nav>
+</sc-if>
+<footer style="margin-top:56px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--font-mono);font-size:12px;color:var(--ink-500);border-top:1.5px solid var(--ink-900);padding-top:16px">
+<span>Kept by Khang Nguyen · 2026</span><span>✳ Made with paper, tape &amp; a lot of butter</span>
+</footer>
+</main>
+
+<sc-if value="{{ mapOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeMap }}" style="position:fixed;inset:0;z-index:40;background:rgba(26,24,20,.45);display:flex;justify-content:flex-end">
+<div onClick="{{ stop }}" style="width:min(100%,420px);height:100%;overflow:auto;background:var(--tex-grid),var(--paper-50);border-left:1.5px solid var(--ink-900);padding:28px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="kn-label">All pages</span><button onClick="{{ closeMap }}" style="background:var(--paper-50);border:1.5px solid var(--ink-900);border-radius:2px;padding:6px 12px;cursor:pointer;font-family:var(--font-mono);font-size:12px;font-weight:700">CLOSE</button></div>
+<div style="position:relative;display:flex;flex-direction:column">
+<div style="position:absolute;left:11px;top:18px;bottom:18px;border-left:2px dashed var(--ink-500)"></div>
+<sc-for list="{{ mapStops }}" as="m" hint-placeholder-count="8">
+<button onClick="{{ m.go }}" style="position:relative;display:grid;grid-template-columns:24px 1fr;gap:16px;align-items:start;text-align:left;background:none;border:none;padding:{{ m.pad }};cursor:pointer;transition:transform 220ms var(--ease-paper)" style-hover="transform:translateX(4px)">
+<span style="width:{{ m.dot }};height:{{ m.dot }};margin:{{ m.dotMargin }};border-radius:50%;background:{{ m.dotBg }};border:2px solid var(--ink-900)"></span>
+<span style="display:flex;flex-direction:column;gap:2px">
+<span class="kn-label" style="color:{{ m.labelColor }}">{{ m.kicker }}</span>
+<span style="font-family:var(--font-serif);font-size:{{ m.size }};line-height:1.15">{{ m.title }}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ satchelOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeSatchel }}" style="position:fixed;inset:0;z-index:40;background:rgba(26,24,20,.45);display:flex;align-items:center;justify-content:center;padding:20px">
+<div onClick="{{ stop }}" style="width:min(100%,540px);background:var(--tex-noise),var(--paper-50);border:1.5px solid var(--ink-900);box-shadow:var(--shadow-lift);padding:28px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="kn-label">Hidden extras · {{ foundCount }} of {{ total }} found</span><button onClick="{{ closeSatchel }}" style="background:var(--paper-50);border:1.5px solid var(--ink-900);border-radius:2px;padding:6px 12px;cursor:pointer;font-family:var(--font-mono);font-size:12px;font-weight:700">CLOSE</button></div>
+<p class="kn-hand" style="margin:0;font-size:26px">{{ satchelNote }}</p>
+<div style="display:flex;flex-direction:column;gap:10px;max-height:56vh;overflow:auto">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="7">
+<div style="display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;border:1.5px dashed var(--ink-300);background:{{ it.bg }};padding:12px 14px">
+<i class="{{ it.iconClass }}" style="font-size:26px;color:{{ it.color }}"></i>
+<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">
+<span class="kn-label">{{ it.label }} · {{ it.where }}</span>
+<span class="kn-body" style="color:var(--ink-900)">{{ it.text }}</span>
+<sc-if value="{{ it.missing }}" hint-placeholder-val="{{ true }}"><button onClick="{{ it.go }}" style="background:none;border:none;padding:0;cursor:pointer;font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline" style-hover="color:var(--tomato-700)">Go look →</button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+<button onClick="{{ resetItems }}" style="align-self:flex-start;background:none;border:none;padding:0;cursor:pointer;font-family:var(--font-mono);font-size:11px;color:var(--ink-500);text-decoration:underline">Empty satchel &amp; hunt again</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ hideToast }}" style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%) rotate(-1deg);z-index:50;width:min(92vw,420px);background:var(--tex-noise),var(--paper-50);border:1.5px solid var(--ink-900);box-shadow:3px 3px 0 var(--tomato-500);padding:16px 18px;display:flex;gap:14px;align-items:start;cursor:pointer">
+<i class="{{ toastIcon }}" style="font-size:28px;color:var(--mustard-700)"></i>
+<div style="display:flex;flex-direction:column;gap:4px"><span class="kn-label">{{ toastTitle }}</span><span class="kn-body" style="color:var(--ink-900)">{{ toastNote }}</span></div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collectibles&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Story&quot;}}">
+const ORDER = ['home','about','projects','notes','contact'];
+const KEY = 'kn-journal-found';
+const ITEMS = [
+  {id:'lens', page:'home', name:'Magnifying glass', where:'Home', icon:'magnifying-glass', color:'var(--cobalt-700)', hint:'why "people first"?', note:'I got hooked on UX the first time I watched someone struggle with a form I thought was obvious. Now I test before I trust.'},
+  {id:'notebook', page:'about', name:'Pocket notebook', where:'About me', icon:'notebook', color:'var(--tomato-700)', hint:'what I always carry', note:'A pocket notebook. Every project starts as messy handwriting long before it touches Figma.'},
+  {id:'badge', page:'project/volunteer', name:'Volunteer badge', where:'Project I', icon:'identification-badge', color:'var(--sage-700)', hint:'behind the scenes', note:'One volunteer told me "I\'d help more if someone just asked." That line shaped the whole sign-up flow.'},
+  {id:'gear', page:'project/workflow', name:'Spare gear', where:'Project II', icon:'gear-six', color:'var(--cobalt-700)', hint:'behind the scenes', note:'My first blueprint put AI in almost every step. Cutting it back to the few that mattered was the real work.'},
+  {id:'pencil', page:'project/chatbot', name:'Sketch pencil', where:'Project III', icon:'pencil-simple', color:'var(--tomato-700)', hint:'behind the scenes', note:'My early mascot drafts were too cute. People trusted the calmer version more, so that one won.'},
+  {id:'whisk', page:'notes', name:'Mixing bowl', where:'Fun fact', icon:'cooking-pot', color:'var(--kraft-600)', hint:'my go-to bake', note:'Ask me about my favourite bake. I have strong opinions about brown butter.'},
+  {id:'stamp', page:'contact', name:'Postage stamp', where:'Contact', icon:'envelope-simple', color:'var(--pink-600)', hint:'fastest way to reach me', note:'Email gets the quickest reply, usually within two days. LinkedIn works too.'}
+];
+const PROJECTS = [
+  { id:'volunteer', num:'I', short:'Volunteer site', client:'Hack The Future · Midtown Family Services', name:'Volunteer Management Website', color:'var(--sage-700)', sticky:'sage', tape:'cream', tilt:-2,
+    imageHint:'volunteer portal', heroCaption:'volunteer portal, desktop', heroSrc:'assets/volunteer/hero-hd.png', listRatio:'2940/1674',
+    summary:'One system for Midtown Family Services: admins finally see who\'s coming, and volunteers get a reason to come back.',
+    tags:[{label:'UX research',color:'sage'},{label:'Responsive web',color:'ink'},{label:'Non-profit',color:'mustard'}],
+    meta:[{k:'My role',v:'UX designer'},{k:'Timeline',v:'Oct 2025 – present'},{k:'Team',v:'Me + 9 developers'},{k:'Tools',v:'Figma, Miro, Google Forms'}],
+    problemTitle:'Disconnected process, disconnected people.',
+    problem:'Midtown recruits through Idealist, a job board. After someone signs up, nothing connects them: no shared calendar, paper sign-in sheets, and hours counted by hand after every event.',
+    question:'"Idealist is like a job board. We need a system once the volunteer becomes part of Midtown."', quoteBy:'Midtown Family Services employee',
+    problemPoints:[{icon:'briefcase',color:'var(--cobalt-500)',b:'A job board, not a home.',t:'Idealist gets volunteers in the door, then the relationship stops.'},{icon:'files',color:'var(--mustard-500)',b:'Hard to manage inside.',t:'No shared calendar, paper sign-in sheets, hours counted by hand after every event.'},{icon:'hand-heart',color:'var(--pink-400)',b:'No community.',t:'Volunteers never feel part of Midtown, so few come back, and fewer become donors or advocates.'}],
+    steps:[
+      {n:'01', icon:'clipboard-text', bg:'var(--pink-400)', phase:'Listen', title:'Researching without talking to users', points:[{icon:'clipboard-text',color:'var(--tomato-500)',b:'No access to volunteers,',t:'so I built an 11-section feedback form for the admin.'},{icon:'magnifying-glass',color:'var(--cobalt-500)',b:'Audited Idealist listings',t:'to find the info volunteers never see.'}], body:'I had no direct access to volunteers, so I built an 11-section feedback form for the admin and audited Midtown\'s Idealist listings for missing info.', thinking:'Some questions were multiple-choice on purpose, to respect a part-time admin\'s time. I offset the bias with a wide range of options.',
+        shots:[{src:'assets/volunteer/form.png',ratio:'436/438',cap:'14 Idealist pain points, one checklist',tilt:-1.5,tape:'pink'},{src:'assets/volunteer/idealist.png',ratio:'385/368',cap:'Idealist audit, gaps marked in red',tilt:1.2,tape:'cream'}]},
+      {n:'02', icon:'users-three', bg:'var(--cobalt-500)', phase:'Define', title:'Two very different users, one system', points:[{icon:'identification-badge',color:'var(--sage-500)',b:'Admin:',t:'part-time, low-tech, short on hours.'},{icon:'user',color:'var(--tomato-500)',b:'Volunteer:',t:'~25, tech-comfortable, little connection to Midtown.'}], body:'The admin is part-time, low-tech and short on hours. The volunteer is around 25, comfortable with tech, and has little connection to Midtown.', thinking:'Simple enough for the admin to learn in minutes. Motivating enough that volunteers come back.',
+        shots:[{src:'assets/volunteer/sb-admin-hd.png',ratio:'1316/890',cap:'admin: counting paper, still guessing',tilt:-1,tape:'blue'},{src:'assets/volunteer/sb-volunteer-hd.png',ratio:'1278/866',cap:'volunteer: signed up, not connected',tilt:1.4,tape:'pink'}]},
+      {n:'03', icon:'pencil-simple', bg:'var(--mustard-500)', phase:'Sketch', title:'The wireframe that took many tries', points:[{icon:'tabs',color:'var(--mustard-500)',b:'Started with tabs',t:'to switch between features.'},{icon:'squares-four',color:'var(--cobalt-500)',b:'Moved to one dashboard:',t:'everything visible the moment you log in.'}], body:'My first sketches used tabs to switch between features. I moved to a single dashboard, so everything is visible the moment you log in.', thinking:'Tabs make a low-tech admin hunt: "where is check-in again?" Fewer steps, less load.',
+        shots:[{src:'assets/volunteer/sketch.png',ratio:'392/260',cap:'early sketch: tab navigation',tilt:-1.2,tape:'cream'},{src:'assets/volunteer/wireframe.png',ratio:'386/258',cap:'wireframe: one dashboard',tilt:1,tape:'blue'}]},
+      {n:'04', icon:'clock', bg:'var(--sage-500)', phase:'Design', title:'No more guessing who shows up', points:[{icon:'clock',color:'var(--sage-500)',b:'Admins set time slots',t:'with a max capacity.'},{icon:'hand-pointing',color:'var(--tomato-500)',b:'Volunteers pick one',t:'or customize a 1–2 hour window.'},{icon:'users-three',color:'var(--cobalt-500)',b:'Admins see the count per slot',t:'before the event starts.'}], body:'Admins set time slots with a max capacity. Volunteers pick one, or customize a 1–2 hour window, and the admin sees the count per slot before the event.', thinking:'The confirm checkboxes before "Register" are intentional friction. They prevent no-shows.',
+        shots:[{src:'assets/volunteer/vol-timeslot-hd.png',ratio:'2378/1512',cap:'volunteer picks a time slot',tilt:-1,tape:'pink'},{src:'assets/volunteer/slot-list-hd.png',ratio:'1908/910',cap:'admin sees who\'s in each slot',tilt:1.3,tape:'cream'}]},
+      {n:'05', icon:'qr-code', bg:'var(--tomato-500)', phase:'Design', title:'Saving staff from endless paper', points:[{icon:'qr-code',color:'var(--ink-900)',b:'QR check-in and out,',t:'so hours log themselves.'},{icon:'check-circle',color:'var(--sage-500)',b:'One tap to Approve or Deny',t:'hours after each event.'},{icon:'calculator',color:'var(--tomato-500)',b:'No math, no spreadsheets.',t:''}], body:'Volunteers scan a QR code to check in and out, so hours log themselves. After the event, the admin taps Approve or Deny. No math, no spreadsheets.', thinking:'Every low-tech path needed a fallback: the admin can still check someone in by name.',
+        shots:[{src:'assets/volunteer/qr-hd.png',ratio:'2374/1504',cap:'QR check-in',tilt:-1.2,tape:'blue'},{src:'assets/volunteer/approve-hd.png',ratio:'1818/1512',cap:'approve volunteer hours',tilt:1,tape:'pink'}]},
+      {n:'06', icon:'trophy', bg:'var(--mustard-500)', phase:'Retain', title:'Building a reason to return', points:[{icon:'trophy',color:'var(--mustard-500)',b:'Leaderboard',t:'ranked by hours.'},{icon:'target',color:'var(--tomato-500)',b:'Yearly hour goal',t:'with an impact preview: "20 hours can serve 200 meals".'},{icon:'bell-ringing',color:'var(--cobalt-500)',b:'24-hour reminder',t:'asks volunteers to confirm they are coming.'}], body:'A leaderboard, a yearly hour goal, and an impact preview ("20 hours can serve 200 meals"). A reminder 24 hours before each event asks volunteers to confirm.', thinking:'An unmet goal feels unfinished, and that pulls people back.',
+        shots:[{src:'assets/volunteer/goal-hd.png',ratio:'1179/811',cap:'goal tracking on the dashboard',tilt:-1,tape:'cream'},{src:'assets/volunteer/set-goal-hd.png',ratio:'908/806',cap:'set a goal, see the impact',tilt:1.4,tape:'blue'}]}
+    ],
+    biz:[{q:'Big enough to solve?', icon:'ruler', color:'var(--tomato-500)', tilt:'-1deg', a:'Staff counted paper sheets line by line after every event, and few volunteers came back after their first shift.'},{q:'Does it solve it?', icon:'check-circle', color:'var(--sage-500)', tilt:'0.8deg', a:'In testing, 2 users finished all 6 admin and volunteer tasks: 100% success.'},{q:'Cost effective?', icon:'coins', color:'var(--mustard-500)', tilt:'-0.5deg', a:'Both portals share one grid and modal set, which cut build time for the developers.'}],
+    outcomes:['6/6 tasks completed, 100% success rate','1 issue found: the slot calendar was hard to read, so I added a legend and help section','Next: test with the real Midtown admin and volunteers, then hand off mobile views'],
+    learned:'"Design constraints sharpened every decision. Each feature had to earn its place."' },
+  { id:'workflow', num:'II', short:'AI workflow', client:'Key Lime Interactive · Purdue UXD Studio', name:'AI Workflow Design', color:'var(--cobalt-700)', sticky:'sky', tape:'blue', tilt:2,
+    imageHint:'research planning framework', heroCaption:'my use case, storyboarded', heroSrc:'assets/workflow/storyboard-planning.png', listRatio:'885/491',
+    summary:'Finding where AI genuinely helps a UX research team, and designing it so researchers stay in charge.',
+    tags:[{label:'UX research',color:'cobalt'},{label:'AI',color:'pink'},{label:'Service design',color:'ink'}],
+    meta:[{k:'My role',v:'UX researcher · owned the Research Planning use case'},{k:'Timeline',v:'Jan – May 2026'},{k:'Team',v:'7 students (Team 11) + KLI researchers'},{k:'Tools',v:'Gemini, Qualtrics, Miro, Figma'}],
+    problemTitle:'AI is everywhere at KLI, just not consistently.',
+    problemPoints:[{icon:'shuffle',color:'var(--cobalt-500)',b:'Uneven adoption.',t:'Gemini use varied a lot from team to team and role to role.'},{icon:'hourglass-medium',color:'var(--mustard-500)',b:'Missed efficiency.',t:'Researchers still did repetitive work by hand.'},{icon:'question',color:'var(--tomato-500)',b:'No clear map.',t:'Nobody was sure where AI should support research, and where it shouldn\'t.'}],
+    problem:'AI use varied across KLI teams, leading to missed efficiency and no clarity on where AI can support research.',
+    question:'"AI is amazing but not 100%."', quoteBy:'UX Researcher, KLI',
+    steps:[
+      {n:'01', icon:'books', bg:'var(--pink-400)', phase:'Secondary research · team', title:'Read the field before asking anyone', points:[{icon:'books',color:'var(--cobalt-500)',b:'10+ scholarly articles',t:'on AI, research ops, human-centered AI and service design.'},{icon:'note',color:'var(--mustard-500)',b:'Affinity-mapped',t:'the findings into 4 themes on use, adoption and risk.'}], thinking:'Every paper landed in the same place: AI is a support tool, not a decision-maker.',
+        themes:[{icon:'lifebuoy',color:'var(--sage-500)',title:'AI as a support tool',text:'Best for problem-solving, not decision-making.'},{icon:'eye',color:'var(--cobalt-500)',title:'Trust + transparency',text:'Clear AI reasoning builds trust. Hidden reasoning kills it.'},{icon:'warning',color:'var(--tomato-500)',title:'Quality risks',text:'Outputs can be wrong or generic. Strong prompts help.'},{icon:'buildings',color:'var(--mustard-500)',title:'Organizational gaps',text:'Few policies. AI use is individual, not team-wide.'}],},
+      {n:'02', icon:'chats-circle', bg:'var(--cobalt-500)', phase:'Primary research · team', title:'Asked KLI how they really use AI', points:[{icon:'shuffle',color:'var(--cobalt-500)',b:'Widely used, not consistent',t:'across teams and workflows.'},{icon:'lightbulb',color:'var(--mustard-500)',b:'Mostly for brainstorming',t:'and data analysis. Everything else is still manual.'},{icon:'shield-warning',color:'var(--tomato-500)',b:'Top concerns:',t:'trust, accuracy and data security.'}], thinking:'"AI is amazing but not 100%." Researchers double-check everything, and the checking eats the time AI saved.',
+        stats:[{value:'19',label:'Employees surveyed',note:'via Qualtrics',color:'sky',tilt:-1},{value:'5',label:'Employees interviewed',note:'senior + junior researchers',color:'mustard',tilt:0.8},{value:'3',label:'Big concerns',note:'trust · accuracy · security',color:'pink',tilt:-0.6}],
+        survey:{title:'Comfortable with AI, unsure how to use it well',note:'survey, 7-point scale',rows:[{q:'I feel comfortable using AI for work tasks',find:'acceptance is high...',big:'67%',side:'agree',color:'var(--sage-700)',c:[0,1,2,3,3,6,3,0]},{q:'I trust AI-generated outputs for my work',find:'...but only 1 person truly trusts it',big:'6%',side:'agree',color:'var(--tomato-700)',c:[0,3,3,2,7,1,0,2]},{q:'I double-check AI outputs before using them',find:'so checking eats the time saved',big:'89%',side:'agree',color:'var(--cobalt-500)',c:[0,0,0,0,1,4,11,2]}], quotes:[{q:'I mostly use it to clarify and summarize. I do the analysis myself first. If AI does the research, what\'s left for me?',by:'Researcher, KLI',note:'barrier: job security + keeping human work',color:'pink',tilt:-1.5},{q:'AI is not perfect, but humans are not perfect as well.',by:'Researcher, KLI',note:'opportunity: acceptance is there. they want control, job security + privacy.',color:'sage',tilt:1.2}]}},
+      {n:'03', icon:'scales', bg:'var(--mustard-500)', phase:'Synthesize · team', title:'Weighed opportunities against barriers', points:[{icon:'books',color:'var(--cobalt-500)',b:'8+ more articles',t:'on prompt engineering, researcher–AI interaction and Google LLMs.'},{icon:'funnel',color:'var(--sage-500)',b:'Kept only use cases',t:'that are high-value and low-risk.'}], thinking:'Low-risk, repetitive work first. Humans need more control over the big calls.',
+        opps:['Low-risk, repetitive tasks','Starting points: templates, guides, outlines','Surfacing themes and insights','Data-heavy stages of the work'], bars:['Outputs overgeneralized or wrong','Verifying cuts the time saved','Low trust in high-stakes tasks','No clear guidelines, data sensitivity'],
+        picks:[{name:'Research Planning',mine:true},{name:'Quote Finding'},{name:'Theme Extraction'},{name:'Data Visualization'}]},
+      {n:'04', icon:'map-trifold', bg:'var(--sage-500)', phase:'Blueprint · team', title:'Placed each use case in the workflow', points:[{icon:'path',color:'var(--cobalt-500)',b:'Mapped KLI\'s 6 stages',t:'from kickoff to post-project.'},{icon:'push-pin',color:'var(--tomato-500)',b:'Pinned each use case',t:'to its stage, plus the barrier it has to beat.'}], thinking:'AI fits at the planning start and in the data-heavy middle. That\'s where my use case lives.',
+        stages:[{n:'1',label:'Kickoff',uses:[{name:'Research Planning',mine:true}]},{n:'2',label:'Screener + recruitment',uses:[]},{n:'3',label:'Study design',uses:[{name:'Research Planning',mine:true}]},{n:'4',label:'Data collection',uses:[{name:'Quote Finding'},{name:'Theme Extraction'}],barrier:'AI misses nuance'},{n:'5',label:'Analysis + report',uses:[{name:'Theme Extraction'},{name:'Data Visualization'}],barrier:'trust in outputs'},{n:'6',label:'Post-project',uses:[]}]},
+      {n:'05', icon:'compass', bg:'var(--tomato-500)', mine:true, phase:'My use case · Research Planning', title:'Planning a study with AI, without giving up ownership', points:[{icon:'file-text',color:'var(--cobalt-500)',b:'The problem:',t:'project proposals are dense, and it\'s hard to see the most efficient plan.'},{icon:'target',color:'var(--tomato-500)',b:'My goal:',t:'let Gemini speed up planning while the researcher stays in charge.'}], thinking:'Researchers didn\'t want AI to do everything. So I designed it so the human sets the frame and AI fills it in.', deep:true},
+      {n:'06', icon:'pencil-simple', bg:'var(--mustard-500)', phase:'Ideate · team', title:'Sketched and storyboarded every use case', points:[{icon:'chalkboard-teacher',color:'var(--sage-500)',b:'Sketching workshop',t:'to brainstorm storyboard ideas for all 4 use cases.'},{icon:'film-strip',color:'var(--cobalt-500)',b:'Storyboards + a video:',t:'goal, problem, then the human + AI steps.'}], thinking:'Storyboards made the [H] and [AI] hand-offs easy to see for people who never read the process doc.',
+        shots:[{src:'assets/workflow/sketching.png',ratio:'491/334',cap:'sketching workshop',tilt:-1.2,tape:'cream'},{src:'assets/workflow/storyboard-planning.png',ratio:'885/491',cap:'Research Planning storyboard',tilt:1,tape:'pink'}]},
+      {n:'07', icon:'test-tube', bg:'var(--sage-500)', phase:'Validate · team', title:'The framework works', points:[{icon:'clipboard-text',color:'var(--cobalt-500)',b:'Concept-tested with 17 KLI employees',t:'through a survey on each use case.'},{icon:'note',color:'var(--mustard-500)',b:'Affinity-mapped the answers',t:'to see what actually landed.'}], thinking:'People trust AI more when they keep ownership. The [H] steps were the point, not the overhead.',
+        results:{big:'75%',label:'feel they have more control over their work',wins:[{icon:'hand-grabbing',color:'var(--tomato-500)',b:'The [H] steps help.',t:'Researchers found the human-led steps useful, not extra work.'},{icon:'magnifying-glass',color:'var(--cobalt-500)',b:'AI checking itself was a favorite.',t:'Self-rated sources and confidence made reviewing faster.'}],verdict:'→ the framework is working'}}
+    ],
+    deep:{
+      method:[{n:'1',icon:'books',color:'var(--cobalt-500)',title:'Secondary research',text:'Read 5 sources on using AI in UX research.'},{n:'2',icon:'stack',color:'var(--sage-500)',title:'Consolidate',text:'Pulled the steps they agree on into a draft 3-step process.'},{n:'3',icon:'git-diff',color:'var(--pink-400)',title:'Map to KLI',text:'Checked the draft against what KLI researchers want and fear.'},{n:'4',icon:'flow-arrow',color:'var(--tomato-500)',title:'Develop',text:'Rebuilt the process and tagged every action [H] or [AI].'},{n:'5',icon:'chat-text',color:'var(--mustard-500)',title:'Write prompts',text:'One reusable Gemini prompt for each step.'}],
+      sources:[{label:'NN/g · Research with AI',href:'https://www.nngroup.com/articles/research-with-ai/'},{label:'NN/g · GenAI research agenda',href:'https://www.nngroup.com/articles/genai-ux-research-agenda/'},{label:'ScienceDirect',href:'https://www.sciencedirect.com/science/article/pii/S1471772725000065'},{label:'arXiv',href:'https://arxiv.org/html/2512.15944v1#S8'},{label:'User Interviews',href:'https://www.userinterviews.com/blog/ai-powered-ux-research-workflow'}],
+      needs:[{icon:'hand-grabbing',color:'var(--tomato-500)',need:'I want ownership of the task.',b:'The human goes first.',t:'Humans define the context, topics and criteria before AI touches anything.'},{icon:'brain',color:'var(--pink-400)',need:'I want to do the core research work.',b:'AI does the legwork:',t:'searching, summarizing, drafting. The judgment stays with the researcher.'},{icon:'magnifying-glass',color:'var(--cobalt-500)',need:'AI isn\'t always accurate, and checking takes forever.',b:'Checks at fixed points,',t:'with AI critiquing itself: it rates its own sources and confidence, and flags its weak spots so you know where to look.'},{icon:'hand-palm',color:'var(--mustard-500)',need:'Don\'t let AI do everything.',b:'7 of 11 actions are human-led.',t:'AI only drafts and critiques.'},{icon:'lock-simple',color:'var(--sage-500)',need:'I worry about privacy.',b:'Private by default:',t:'use Gemini\'s private mode, and get client permission before any project data goes in.'},{icon:'google-logo',color:'var(--cobalt-500)',need:'We use Google AI.',b:'Built for Gemini,',t:'the tool KLI already uses. No new licenses.'}],
+      lanes:[{n:'1',title:'Understand the context + explore the industry',note:'consultants often land projects outside their field, so this prompt gets them up to speed fast',actions:[{who:'H',t:'Define context, topics, source criteria, goals and output format'},{who:'AI',t:'Search background, key terms, recent research and gaps'},{who:'H',t:'Verify the sources'},{who:'AI',t:'Synthesize and summarize key points'},{who:'H',t:'Skim abstracts + conclusions, check them against the AI summary'}]},{n:'2',title:'Form the scope',actions:[{who:'H',t:'Draft the core outline: goals, participants, method, documents'},{who:'AI',t:'Give a critical second opinion'},{who:'H',t:'Revise with my own experience'}]},{n:'3',title:'Write the detailed plan',actions:[{who:'H',t:'Set the context, rules and plan template'},{who:'AI',t:'Generate the detailed plan'},{who:'H',t:'Review and revise'}]}],
+      prompts:[{n:'1',icon:'books',color:'var(--cobalt-500)',tilt:'-0.8deg',title:'Desk research',give:'Project context, key topics, and strict source criteria (credible authors, peer-reviewed, no agency blogs).',get:['10 sources, top 5 in bold','3–5 key themes each','Credibility score 1–10 + confidence rating'],guard:'section references, so checking takes minutes'},{n:'2',icon:'scales',color:'var(--mustard-500)',tilt:'0.6deg',title:'Critical second opinion',give:'My draft goals, participants, method and materials.',get:['Key risks and biases','Hidden assumptions','Method critique + fixes, backed by sources'],guard:'AI must explain its reasoning step by step'},{n:'3',icon:'clipboard-text',color:'var(--tomato-500)',tilt:'-0.4deg',title:'Execution-ready plan',give:'The revised outline plus a plan template to follow.',get:['A 9-section plan, from research questions to risks','Business alignment for each decision','Timeline, participants, assets'],guard:'confidence rating per section, assumptions flagged'}],
+      files:[{src:'assets/workflow/kli-process.png',ratio:'1600/615',cap:'my process notes: research → KLI needs → final process',tilt:-0.6,tape:'blue'},{src:'assets/workflow/kli-prompts.png',ratio:'1600/680',cap:'the 3 prompt templates',tilt:0.6,tape:'pink'}]
+    },
+    biz:[{q:'Big enough to solve?', icon:'ruler', color:'var(--tomato-500)', tilt:'-1deg', a:'Researchers verify AI output by hand, which cancels out much of the time AI is supposed to save.'},{q:'Does it solve it?', icon:'check-circle', color:'var(--sage-500)', tilt:'0.8deg', a:'Every AI step has a human check, which answers the trust and accuracy concerns directly.'},{q:'Cost effective?', icon:'coins', color:'var(--mustard-500)', tilt:'-0.5deg', a:'Built on Gemini, which KLI already uses. No new tools or licenses.'}],
+    outcomes:['A validated report of 4 high-impact AI use cases','An updated process blueprint showing where AI fits','My Research Planning process + 3 prompt templates','Storyboards and a use-case video for each workflow'],
+    learned:'"Good AI design is mostly deciding where the human stays in charge."' },
+  { id:'chatbot', num:'III', short:'Chatbot + mascot', client:'Rivertree Insurance', name:'AI Chatbot & Mascot Design', color:'var(--tomato-700)', sticky:'pink', tape:'pink', tilt:-1.5,
+    imageHint:'chatbot on the Rivertree site', heroCaption:'meet Rivi, the final chatbot', heroSrc:'assets/chatbot/rivi-hero.png', listRatio:'2880/1578',
+    summary:'Giving an insurance chatbot a friendly face, without losing the trust people need on a bad day.',
+    tags:[{label:'UX research',color:'tomato'},{label:'Character design',color:'mustard'},{label:'AI',color:'pink'}],
+    meta:[{k:'My role',v:'UX researcher + designer'},{k:'Timeline',v:'Aug 2026 – present'},{k:'Team',v:'[ team ]'},{k:'Tools',v:'Figma, 3D prototypes, Google Forms'}],
+    problemTitle:'Insurance is stressful. Chatbots can make it worse.',
+    problemPoints:[{icon:'heart-break',color:'var(--tomato-500)',b:'People reach out on a bad day.',t:'A claim, a bill, a confusing policy.'},{icon:'smiley',color:'var(--mustard-500)',b:'Friendly helps…',t:'a mascot can calm people down.'},{icon:'shield-warning',color:'var(--cobalt-500)',b:'…until it feels like a toy.',t:'Too cute, and nobody trusts the answer.'}],
+    problem:'Customers usually reach out when something has gone wrong. The chatbot needed to answer clearly, and feel warm without being silly.',
+    question:'how cute can a bot be before it stops feeling trustworthy?',
+    steps:[
+      {n:'01', icon:'binoculars', bg:'var(--pink-400)', phase:'Competitor analysis', title:'What other AI mascots get right (and wrong)', points:[{icon:'robot',color:'var(--cobalt-500)',b:'Compared published AI mascots',t:'like Meta AI and Grok\'s characters: emotion, style, tone.'},{icon:'chats-circle',color:'var(--mustard-500)',b:'Read how people reacted',t:'in online comments, threads and Reddit.'}], thinking:'Cute is the default. Cartoon is the gap.',
+        themes:[{icon:'smiley',color:'var(--mustard-500)',title:'Cute is the default',text:'Almost every mascot leans cute, to feel friendly and safe.'},{icon:'robot',color:'var(--cobalt-500)',title:'Most look like robots',text:'Screens, antennas, glowing eyes. They start to blend together.'},{icon:'star',color:'var(--sage-500)',title:'Cartoon characters stand out',text:'Rarer, so comments were more curious and more excited about them.'},{icon:'warning',color:'var(--tomato-500)',title:'Too much personality backfires',text:'Grok\'s flirty companions drew mostly negative, "cringe" reactions.'}]},
+      {n:'02', icon:'books', bg:'var(--cobalt-500)', phase:'Secondary research', title:'How cute is too cute?', points:[{icon:'books',color:'var(--cobalt-500)',b:'Read research papers',t:'on chatbot avatars, anthropomorphism and trust.'}], thinking:'Aim for a character, not a person: cute enough to calm, simple enough to stay credible.',
+        themes:[{icon:'scales',color:'var(--cobalt-500)',title:'Warmth + competence = trust',text:'People trust an agent that feels both friendly and capable.'},{icon:'smiley-wink',color:'var(--sage-500)',title:'Cartoon faces can help',text:'Caricatured avatars raised warmth and trust in customer service bots.'},{icon:'user-focus',color:'var(--tomato-500)',title:'Too human backfires',text:'A look that promises more than the bot can do lowers trust.'},{icon:'sliders',color:'var(--mustard-500)',title:'Keep it "tempered"',text:'A bit of personality, but it should still read as a machine.'}]},
+      {n:'03', icon:'pencil-simple', bg:'var(--mustard-500)', shotMin:'200px', phase:'Design', title:'Trust built into the chat, not just the face', points:[{icon:'info',color:'var(--cobalt-500)',b:'A welcome screen',t:'says what the bot is, what it knows, and what it can\'t do.'},{icon:'link',color:'var(--sage-500)',b:'"See source"',t:'on every answer.'},{icon:'hand-waving',color:'var(--tomato-500)',b:'A clear way out:',t:'"I\'m not qualified" leads to a person or email.'},{icon:'note',color:'var(--mustard-500)',b:'A disclaimer',t:'that stays under the input bar.'},{icon:'gavel',color:'var(--ink-900)',b:'Designed with the law in mind:',t:'users acknowledge the bot is "not a licensed agent or attorney" before chatting, so expectations are set and Rivertree is protected from future liability.'}], thinking:'The "I don\'t know" path mattered more than the happy path. And legally, it\'s the one that protects the company.',
+        shots:[{src:'assets/chatbot/phone.png',ratio:'804/1564',cap:'welcome: what I am + my limits',tilt:-1.2,tape:'pink'},{src:'assets/chatbot/chat-panel.png',ratio:'1200/1296',cap:'desktop welcome, same promise',tilt:1,tape:'blue'},{src:'assets/chatbot/phone-op1.png',ratio:'804/1564',cap:'sources + hand-off to a person',tilt:-0.8,tape:'cream'},{src:'assets/chatbot/mascot-3d.png',ratio:'1024/1024',cap:'draft 1: a robot, like everyone else',tilt:1.4,tape:'pink'}]},
+      {n:'04', icon:'test-tube', bg:'var(--sage-500)', phase:'Concept test', title:'They used the real chatbot, with a different mascot', points:[{icon:'users-three',color:'var(--cobalt-500)',b:'6 participants, 18–22.',t:'3 used version A, 3 used version B. Same chatbot, same answers. Only the mascot changed.'},{icon:'chat-text',color:'var(--sage-500)',b:'Hands-on, not a survey:',t:'each person chatted with the bot and asked their own insurance questions.'},{icon:'list-checks',color:'var(--tomato-500)',b:'3 tasks:',t:'ask about coverage, find where an answer came from, and ask something the bot can\'t answer.'},{icon:'question',color:'var(--mustard-500)',b:'"Do you trust this answer?"',t:'rated 1–5 after each reply.'},{icon:'question',color:'var(--mustard-500)',b:'"How does the mascot make you feel?"',t:'3 words, then why.'},{icon:'question',color:'var(--mustard-500)',b:'"Does it feel like Rivertree?"',t:'shown next to the logo.'},{icon:'question',color:'var(--mustard-500)',b:'"What would make you trust it more?"',t:'open answer.'}], thinking:'This is a first signal, not a verdict. 3 limits to keep in mind ↓',
+        limits:[{icon:'user-circle',b:'Wrong age group.',t:'Rivertree\'s customers are mostly middle-aged; I could only recruit 18–22.'},{icon:'users',b:'Tiny sample.',t:'3 people per mascot, so the scores are directional, not statistically significant.'},{icon:'flask',b:'Lab, not real life.',t:'Participants asked questions in a calm test session, not on a stressful claim day.'}],
+        ab:{max:5,metrics:[{label:'Trust the answers',a:3.3,b:3.7},{label:'Feels friendly',a:3.0,b:4.7},{label:'Fits Rivertree',a:3.7,b:4.3},{label:'Would use again',a:3.3,b:4.0}],
+          versions:[{key:'a',tag:'A',name:'Shield',desc:'safe + protective, but stiff',bg:'var(--cobalt-500)',frameBg:'#dfe7ff',embed:'assets/chatbot/shield-3d.html'},{key:'b',tag:'B',name:'Water slime',desc:'soft, calm, matches the river logo',bg:'var(--sage-500)',frameBg:'#1d1650',embed:'assets/chatbot/slime-3d.html'}]},
+        quotes:[{q:'The shield looks like antivirus software. Safe, but kind of cold.',by:'Participant, version A',note:'safety alone didn\'t feel warm',color:'sky',tilt:-1.2},{q:'I trusted it more once it told me it\'s not an agent and showed where the answer came from.',by:'Participant, version B',note:'trust came from transparency, not the face',color:'pink',tilt:1.2}]},
+      {n:'05', icon:'trophy', bg:'var(--tomato-500)', phase:'Decide', title:'The water slime ships', points:[{icon:'drop',color:'var(--cobalt-500)',b:'Rivertree picked the water slime',t:'because it fits the river + leaf logo.'},{icon:'eye',color:'var(--sage-500)',b:'Trust features stay in:',t:'intro, clear limits, sources and disclaimer.'}], thinking:'The mascot earns the first click. Transparency earns the trust.',
+        results:{big:'4.7',label:'friendliness for the water slime (shield: 3.0)',wins:[{icon:'smiley',color:'var(--sage-500)',b:'The mascot moved friendliness the most.',t:'Trust barely changed between A and B.'},{icon:'info',color:'var(--cobalt-500)',b:'Trust came from the chat itself.',t:'Participants pointed to the intro, limits, sources and disclaimer.'}],verdict:'→ cute face, honest bot'}},
+      {n:'06', icon:'sparkle', bg:'var(--pink-400)', phase:'Final design', title:'Meet Rivi, the final chatbot', shotMin:'220px', points:[{icon:'drop',color:'var(--cobalt-500)',b:'Built from the test feedback:',t:'more emotion, more life, same honest chat.'},{icon:'broadcast',color:'var(--sage-500)',b:'Rivi shows its state:',t:'"Listening…", "Found it in the Indiana Code", "This one needs a person".'},{icon:'smiley-meh',color:'var(--tomato-500)',b:'Its face matches the answer:',t:'happy when it finds the law, worried when it has to hand you off.'},{icon:'thumbs-up',color:'var(--mustard-500)',b:'Every answer ends with',t:'sources, follow-up questions and "Was this helpful?"'}], thinking:'People should feel it\'s listening, even before it answers.',
+        shots:[{src:'assets/chatbot/rivi-welcome-site.png',ratio:'818/1358',cap:'1. welcome: what I can + can\'t do',tilt:-1.2,tape:'pink'},{src:'assets/chatbot/rivi-chat.png',ratio:'794/1334',cap:'2. listening, with starter questions',tilt:1,tape:'blue'},{src:'assets/chatbot/rivi-answer.png',ratio:'808/1350',cap:'3. happy: found it in the law',tilt:-0.8,tape:'cream'},{src:'assets/chatbot/rivi-sources.png',ratio:'820/806',cap:'4. sources + "was this helpful?"',tilt:1.3,tape:'pink'},{src:'assets/chatbot/rivi-handoff.png',ratio:'812/1322',cap:'5. worried: "this one needs a person"',tilt:-1,tape:'blue'}]}
+    ],
+    biz:[{q:'Big enough to solve?', icon:'ruler', color:'var(--tomato-500)', tilt:'-1deg', a:'Routine questions tie up agents who are needed for complex, stressful claims.'},{q:'Does it solve it?', icon:'check-circle', color:'var(--sage-500)', tilt:'0.8deg', a:'Clear hand-offs to a human when the bot isn\'t sure, so customers never get stuck in a loop.'},{q:'Cost effective?', icon:'coins', color:'var(--mustard-500)', tilt:'-0.5deg', a:'One mascot + tone guide, reusable across chat, email and app.'}],
+    outcomes:['Water-slime mascot chosen by Rivertree, matched to the logo','Chat flows with sources, clear limits and a hand-off to a person','Next: test with middle-aged customers, Rivertree\'s real audience'],
+    learned:'"Personality is a tool. It should calm people down, not entertain them."' }
+];
+class Component extends DCLogic {
+  state = { page: 'home', pid: null, mapOpen: false, satchelOpen: false, found: {}, toast: '', sent: false };
+  componentDidMount() {
+    try { this.setState({ found: JSON.parse(localStorage.getItem(KEY) || '{}') }); } catch (e) {}
+    this.onHash = () => {
+      const h = location.hash.replace(/^#\/?/, '') || 'home';
+      const m = h.match(/^project\/(\w+)$/);
+      if (m && PROJECTS.some(p => p.id === m[1])) this.setState({ page: 'detail', pid: m[1], mapOpen: false });
+      else if (ORDER.includes(h)) this.setState({ page: h, pid: null, mapOpen: false });
+    };
+    window.addEventListener('hashchange', this.onHash); this.onHash();
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); clearTimeout(this.tt); }
+  componentDidUpdate() { const k = this.state.page + '|' + this.state.pid; if (this._lastKey !== k) { this._lastKey = k; window.scrollTo(0, 0); } }
+  go(p) { this.setState({ mapOpen: false }); location.hash = '/' + p; }
+  collect(id) {
+    const found = { ...this.state.found, [id]: true };
+    try { localStorage.setItem(KEY, JSON.stringify(found)); } catch (e) {}
+    const n = ITEMS.filter(i => found[i.id]).length, it = ITEMS.find(i => i.id === id);
+    const all = n === ITEMS.length;
+    this.setState({ found, toast: { icon: it.icon, title: all ? `✳ All ${n} extras found` : `Found: ${it.name} (${n}/${ITEMS.length})`, note: it.note } });
+    clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 7000);
+  }
+  renderVals() {
+    const { page, pid, found } = this.state;
+    const col = this.props.collectibles ?? true;
+    const go = p => () => this.go(p);
+    const n = ITEMS.filter(i => found[i.id]).length;
+    const DS = window.KhangNguyenFieldNotesDS_50c6ee;
+    const h = React.createElement;
+    const navRight = DS ? h('div', { style: { display: 'flex', gap: 8 } },
+      h(DS.Button, { size: 'sm', variant: 'secondary', icon: 'list', onClick: () => this.setState({ mapOpen: true }) }, 'All pages'),
+      col ? h(DS.Button, { size: 'sm', variant: 'sticker', color: 'mustard', icon: 'star', onClick: () => this.setState({ satchelOpen: true }) }, `Extras found ${n}/${ITEMS.length}`) : null) : null;
+    const chapters = [
+      { id:'about', num:'01', icon:'user-circle', bg:'var(--tomato-500)', color:'var(--tomato-500)', title:'About me', summary:'A UX + Business Analytics double major who listens first and checks the numbers second.' },
+      { id:'projects', num:'02', icon:'folder-open', bg:'var(--cobalt-500)', color:'var(--cobalt-500)', title:'My projects', summary:'A volunteer site for a non-profit, an AI workflow and a chatbot with its own mascot.' },
+      { id:'notes', num:'03', icon:'cookie', bg:'var(--mustard-500)', color:'var(--mustard-500)', title:'Fun fact', summary:'I baked almost every week this year, and I read way too much about why people panic-sell.' },
+      { id:'contact', num:'04', icon:'paper-plane-tilt', bg:'var(--sage-500)', color:'var(--sage-700)', title:'Contact', summary:'Email, LinkedIn, GitHub and a résumé, or leave a note right here.' }
+    ].map(c => ({ ...c, go: go(c.id) }));
+    const navPage = page === 'detail' ? 'projects' : page;
+    const idx = ORDER.indexOf(navPage);
+    const label = p => p === 'home' ? 'Back to home' : chapters.find(c => c.id === p).title;
+    const prevP = ORDER[(idx - 1 + ORDER.length) % ORDER.length], nextP = ORDER[(idx + 1) % ORDER.length];
+    const MI = [['user','var(--tomato-500)'],['calendar-blank','var(--cobalt-500)'],['users-three','var(--sage-500)'],['wrench','var(--mustard-500)']];
+    const SI = [['ear','var(--pink-400)'],['map-trifold','var(--cobalt-500)'],['pencil-simple','var(--mustard-500)'],['test-tube','var(--sage-500)']];
+    const LIK = [['Strongly disagree','var(--tomato-700)'],['Disagree','var(--tomato-500)'],['Somewhat disagree','var(--tomato-200)'],['Neutral','var(--paper-200)'],['Somewhat agree','var(--sage-200)'],['Agree','var(--sage-500)'],['Strongly agree','var(--sage-700)'],['N/A','var(--ink-100)']];
+    const SURVEY = sv => ({ ...sv, legend: LIK.map(([label, bg]) => ({ label, bg })), rows: sv.rows.map(r => { const tot = r.c.reduce((a, b) => a + b, 0); return { ...r, segs: r.c.map((n, i) => ({ n, label: LIK[i][0], bg: LIK[i][1], w: (n / tot * 100) + '%', pct: Math.round(n / tot * 100) + '%' })).filter(s => s.n) }; }) });
+    const projects = PROJECTS.map(p => ({ ...p, go: go('project/' + p.id), meta: p.meta.map((m, i) => ({ ...m, icon: MI[i][0], color: MI[i][1] })), steps: p.steps.map((st, i) => ({ icon: SI[i % 4][0], bg: SI[i % 4][1], ...st, hasShots: !!st.shots, shotMin: st.shotMin || '420px', noShots: !st.shots && !(st.stats||st.themes||st.opps||st.stages||st.concept||st.deep||st.results||st.ab||st.survey), hasPoints: !!st.points, noPoints: !st.points, mine: !!st.mine, hasStats: !!st.stats, hasThemes: !!st.themes, hasAffinity: !!st.affinity, hasSurvey: !!st.survey, survey: st.survey && SURVEY(st.survey), hasOpps: !!st.opps, hasStages: !!st.stages, hasConcept: !!st.concept, hasResults: !!st.results, hasAb: !!st.ab, hasLimits: !!st.limits, ab: st.ab && { ...st.ab, versions: st.ab.versions.map(v => ({ ...v, hasEmbed: !!v.embed, noEmbed: !v.embed, scores: st.ab.metrics.map(m => ({ label: m.label, v: m[v.key].toFixed(1), w: (m[v.key] / st.ab.max * 100) + '%' })) })) }, hasQuotes: !!st.quotes, isDeep: !!st.deep, picks: (st.picks||[]).map(u => ({ ...u, mine: !!u.mine, other: !u.mine })), stages: (st.stages||[]).map(sg => ({ ...sg, hasBarrier: !!sg.barrier, uses: sg.uses.map(u => ({ ...u, mine: !!u.mine, other: !u.mine })) })), concept: (st.concept||[]).map(c => ({ ...c, mine: !!c.mine, other: !c.mine })) })), deep: p.deep && { ...p.deep, lanes: p.deep.lanes.map(l => ({ ...l, actions: l.actions.map(a => ({ ...a, isH: a.who === 'H', isAI: a.who === 'AI' })) })) }, hasProblemPoints: !!p.problemPoints, noProblemPoints: !p.problemPoints, hasQuoteBy: !!p.quoteBy, listRatio: p.listRatio || '4/3' }));
+    const ci = Math.max(0, projects.findIndex(p => p.id === pid));
+    const cur = projects[ci];
+    const show = id => col && !found[id];
+    const close = k => () => this.setState({ [k]: false });
+    const mapStops = [{ id:'home', kicker:'00', title:'Home' }, ...chapters.map(c => ({ id:c.id, kicker:c.num, title:c.title }))].flatMap(s => {
+      const on = s.id === navPage && !(page === 'detail' && s.id === 'projects' && false);
+      const row = { ...s, go: go(s.id), size:'26px', pad:'12px 0', dot:'24px', dotMargin:'0', dotBg: s.id === page ? 'var(--tomato-500)' : 'var(--paper-50)', labelColor: s.id === page ? 'var(--tomato-700)' : 'var(--ink-900)', kicker: s.id === page ? s.kicker + ' · you are here' : s.kicker };
+      if (s.id !== 'projects') return [row];
+      return [row, ...PROJECTS.map(p => { const here = page === 'detail' && pid === p.id; return { id:p.id, go: go('project/' + p.id), kicker: here ? `Project ${p.num} · you are here` : `Project ${p.num}`, title: p.name, size:'19px', pad:'6px 0 6px 0', dot:'12px', dotMargin:'6px', dotBg: here ? 'var(--tomato-500)' : 'var(--paper-50)', labelColor: here ? 'var(--tomato-700)' : 'var(--ink-500)' }; })];
+    });
+    return {
+      marquee: ['Listen first', 'Sketch it', 'Check the numbers', 'Test it', 'Bake something', 'Repeat'],
+      navLinks: [{id:'home',label:'Home'},{id:'about',label:'About'},{id:'projects',label:'Projects'},{id:'notes',label:'Fun fact'},{id:'contact',label:'Contact'}],
+      activeNav: navPage, navTo: id => this.go(id), navRight,
+      isHome: page === 'home', isAbout: page === 'about', isProjects: page === 'projects', isDetail: page === 'detail', isFun: page === 'notes', isContact: page === 'contact',
+      showChapterNav: page !== 'home' && page !== 'detail',
+      goAbout: go('about'), goProjects: go('projects'),
+      chapters, projects, cur,
+      switcher: projects.map((p, i) => ({ ...p, bg: i === ci ? 'var(--mustard-400)' : 'var(--paper-50)', shadow: i === ci ? 'var(--shadow-hard)' : 'none' })),
+      prevProject: projects[(ci + 2) % 3], nextProject: projects[(ci + 1) % 3],
+      prevLabel: label(prevP), nextLabel: label(nextP), goPrev: go(prevP), goNext: go(nextP),
+      mapOpen: this.state.mapOpen, closeMap: close('mapOpen'), mapStops,
+      satchelOpen: this.state.satchelOpen, closeSatchel: close('satchelOpen'),
+      stop: e => e.stopPropagation(),
+      traits: [
+        { num:'obs. 01', icon:'ear', ic:'var(--tomato-500)', tone:'peach', tilt:-1.2, title:'I listen first', body:'Interviews, observation, sitting with the people who use the thing before I touch a single screen.' },
+        { num:'obs. 02', icon:'chart-bar', ic:'var(--cobalt-500)', tone:'sky', tilt:1.4, title:'I think like a business', body:'Is the problem big enough? Is the fix worth what it costs? Analytics keeps my instincts honest.' },
+        { num:'obs. 03', icon:'sun', ic:'var(--tomato-500)', tone:'mustard', tilt:-1, title:'I make it warm', body:'Software can be kind. I design for clarity, calm and a little bit of delight.' }
+      ],
+      experience: [
+        { dates:'Aug 2026 – present', color:'var(--tomato-700)', org:'Daniels School of Business', role:'UX Designer / Developer Intern', body:'I build responsive web components in Cascade, HTML, CSS and JavaScript, and audit pages against AA accessibility guidelines.' },
+        { dates:'Jun – Aug 2026', color:'var(--cobalt-700)', org:'BuildUp', role:'Program Management Intern · Remote', body:'I led 2 consulting teams and streamlined how they worked, raising productivity 30%. Every project shipped on time.' },
+        { dates:'Sep – Dec 2025', color:'var(--sage-700)', org:'MindBloom', role:'Lead of UX + Front-End Developer', project:true, body:'I led a team of 4 and combined interviews, online feedback and competitor research into Figma prototypes.' },
+        { dates:'Aug – Dec 2025', color:'var(--kraft-600)', org:'Research Accelerator', role:'Researcher + Meeting Coordinator', project:true, body:'I synthesized studies on 3D-modeling education into a framework for judging VR training UI, and kept the team on schedule.' }
+      ],
+      userLens: ['Who is struggling?', 'Why, really?', 'Does it feel easy?', 'Would they come back?'],
+      bizLens: ['Is the problem big enough?', 'Does this actually solve it?', 'Is it cost effective?', 'How will we measure it?'],
+      econ: [
+        { market:'Expecting inflation helps cause it.', ux:'set expectations early.' },
+        { market:'Bank runs start with fear, not math.', ux:'show "your stuff is safe."' },
+        { market:'Crowds follow crowds.', ux:'use social proof honestly.' },
+        { market:'Every choice has a cost.', ux:'cut steps that don\'t pay off.' }
+      ],
+      ingredients: [{ qty:'1 cup', item:'curiosity, sifted' }, { qty:'2 tbsp', item:'patience' }, { qty:'a pinch', item:'honest feedback' }, { qty:'plenty', item:'butter (more than you think)' }],
+      steps: [{ n:'1', text:'Read the whole recipe first.', ux:'research' }, { n:'2', text:'Prep everything on the counter.', ux:'plan' }, { n:'3', text:'Taste as you go, and adjust.', ux:'test & iterate' }, { n:'4', text:'Share it while it\'s warm.', ux:'ship it' }],
+      links: [
+        { label:'Email', icon:'envelope-simple', bg:'var(--tomato-500)', value:'uyenkhangn@gmail.com', href:'mailto:uyenkhangn@gmail.com' },
+        { label:'LinkedIn', icon:'linkedin-logo', bg:'var(--cobalt-500)', value:'in/khangnguyen-957701384', href:'https://www.linkedin.com/in/khangnguyen-957701384' },
+        { label:'GitHub', icon:'github-logo', bg:'var(--sage-500)', value:'@khangnguyen', href:'https://github.com' }
+      ],
+      openResume: () => window.open('assets/Khang-Nguyen-Resume.pdf', '_blank'),
+      formOpen: !this.state.sent, formSent: this.state.sent,
+      sendForm: e => { e.preventDefault(); this.setState({ sent: true }); },
+      extraHere: (() => { const key = page === 'detail' ? 'project/' + pid : page; const it = ITEMS.find(i => i.page === key); return it ? { show: show(it.id), hint: it.hint, iconClass: 'ph-fill ph-' + it.icon, collect: () => this.collect(it.id) } : { show: false }; })(),
+      foundCount: n, total: ITEMS.length,
+      items: ITEMS.map(i => found[i.id] ? { ...i, label: i.name, text: i.note, missing: false, iconClass: 'ph-fill ph-' + i.icon, bg: 'var(--paper-100)' } : { ...i, label: 'Not found yet', text: `Hidden somewhere on the ${i.where} page.`, missing: true, go: () => { this.setState({ satchelOpen: false }); this.go(i.page); }, iconClass: 'ph ph-question', color: 'var(--ink-300)', bg: 'transparent' }),
+      satchelNote: n === ITEMS.length ? 'you found everything! thanks for exploring slowly. that\'s how I like to work too.' : 'every page hides one small extra: a behind-the-scenes note about that section. look for the yellow dashed tag.',
+      resetItems: () => { try { localStorage.removeItem(KEY); } catch (e) {} this.setState({ found: {} }); },
+      hasToast: !!this.state.toast, toastTitle: this.state.toast && this.state.toast.title, toastNote: this.state.toast && this.state.toast.note, toastIcon: this.state.toast ? 'ph-fill ph-' + this.state.toast.icon : '', hideToast: () => this.setState({ toast: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

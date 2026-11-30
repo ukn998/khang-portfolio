@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rivertree Water Slime Mascot 3D</title>
+<style>
+:root{--bg1:#3a2a8c;--bg2:#120e36;--muted:#cfc8ff;--btn:#fff;--btnfg:#241a66;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#32267a;--bg2:#0e0b2b}}
+:root[data-theme="dark"]{--bg1:#32267a;--bg2:#0e0b2b}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(circle at 50% 40%,var(--bg1),var(--bg2));font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#stage{width:min(94vw,600px);aspect-ratio:1;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+canvas{width:100%!important;height:100%!important;display:block}
+p{margin:0;color:var(--muted);font-size:14px}
+button{background:var(--btn);color:var(--btnfg);border:0;border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<p>Drag to rotate · tap for a happy face · double-click to reset</p>
+<button id="spin">Auto-sway: on</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var stage=document.getElementById('stage');
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(38,1,0.1,60);camera.position.set(0,1.3,8.4);camera.lookAt(0,0.15,0);
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.appendChild(renderer.domElement);
+function resize(){var w=stage.clientWidth;renderer.setSize(w,w,false);}
+resize();addEventListener('resize',resize);
+scene.add(new THREE.HemisphereLight(0xffffff,0x6a5acd,0.75));
+var key=new THREE.DirectionalLight(0xffffff,0.8);key.position.set(-3,5,6);scene.add(key);
+var rim=new THREE.PointLight(0x9fd0ff,0.7);rim.position.set(4,2,-3);scene.add(rim);
+var pl=new THREE.PointLight(0xffffff,0.5);pl.position.set(2,-1,6);scene.add(pl);
+
+var M=new THREE.Group();scene.add(M);
+function gl(vc,c){return new THREE.MeshPhysicalMaterial({color:c||0xffffff,vertexColors:!!vc,roughness:0.28,clearcoat:1,clearcoatRoughness:0.12,side:THREE.DoubleSide});}
+function vcolor(g,fn){var p=g.attributes.position,c=[];for(var i=0;i<p.count;i++){var k=fn(p.getX(i),p.getY(i),p.getZ(i));c.push(k.r,k.g,k.b);}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));}
+function V(x,y,z){return new THREE.Vector3(x,y,z);}
+
+/* water-slime body: translucent glossy sphere with a rippling surface */
+var R0=1.15,SY=0.95;
+function zAt(x,y){var v=1-Math.pow(x/R0,2)-Math.pow(y/(R0*SY),2);return R0*Math.sqrt(Math.max(0.0001,v));}
+var bg=new THREE.SphereGeometry(1,64,48),base=bg.attributes.position.array.slice(),posA=bg.attributes.position,norA=bg.attributes.normal;
+var cols=[],tp=new THREE.Color(0xa8e6ff),bt=new THREE.Color(0x3a9be8);
+for(var i=0;i<posA.count;i++){var c1=bt.clone().lerp(tp,(posA.getY(i)+1)/2);cols.push(c1.r,c1.g,c1.b);}
+bg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+function wm(side,op,col){return new THREE.MeshPhysicalMaterial({color:col,vertexColors:true,transparent:true,opacity:op,roughness:0.06,clearcoat:1,clearcoatRoughness:0.04,side:side});}
+var back=new THREE.Mesh(bg,wm(THREE.BackSide,0.6,0x7fb2ee)),front=new THREE.Mesh(bg,wm(THREE.FrontSide,0.72,0xffffff));
+[back,front].forEach(function(m){m.scale.set(R0,R0*SY,R0);M.add(m);});
+back.renderOrder=0;front.renderOrder=3;
+var core=new THREE.Mesh(new THREE.SphereGeometry(0.62,32,24),new THREE.MeshPhysicalMaterial({color:0x2f86e6,transparent:true,opacity:0.45,roughness:0.1,clearcoat:1}));
+core.position.set(0.05,-0.1,-0.15);core.renderOrder=1;M.add(core);
+var bubM=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:0.55,roughness:0.05,clearcoat:1}),bubs=[];
+for(var q=0;q<8;q++){var an=q*2.4,rr=0.2+0.45*((q*0.37)%1),br=0.04+0.05*((q*0.53)%1);var bu=new THREE.Mesh(new THREE.SphereGeometry(br,16,12),bubM);
+  bu.position.set(rr*Math.cos(an),-0.7+((q*0.29)%1)*1.4,rr*Math.sin(an)*0.8-0.1);bu.renderOrder=2;M.add(bu);bubs.push(bu);}
+function hl(x,y,sx,sy,op,rot){var z=zAt(x,y),n=new THREE.Vector3(x/(R0*R0),y/(R0*SY*R0*SY),z/(R0*R0)).normalize();
+  var m=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:op,depthWrite:false}));
+  m.scale.set(sx,sy,1);m.position.set(x,y,z).addScaledVector(n,0.05);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),n);m.rotateZ(rot);m.renderOrder=4;M.add(m);}
+hl(-0.62,0.6,0.2,0.1,0.75,0.6);hl(-0.38,0.82,0.05,0.05,0.8,0);hl(0.66,-0.5,0.14,0.05,0.3,-0.5);
+function ripple(t){var P=new THREE.Vector3(),G=new THREE.Vector3(),N=new THREE.Vector3();
+  for(var i=0;i<posA.count;i++){var bx=base[i*3],by=base[i*3+1],bz=base[i*3+2];
+    var a1=bx*4+t*1.6,a2=by*5-t*1.3,a3=bz*4.5+t*1.9,d=1+0.008*(Math.sin(a1)+Math.sin(a2)+Math.sin(a3));
+    posA.setXYZ(i,bx*d,by*d,bz*d);
+    P.set(bx,by,bz);G.set(0.032*Math.cos(a1),0.04*Math.cos(a2),0.036*Math.cos(a3));
+    N.copy(P).sub(G.sub(P.clone().multiplyScalar(G.dot(P))).multiplyScalar(6)).normalize();norA.setXYZ(i,N.x,N.y,N.z);}
+  posA.needsUpdate=true;norA.needsUpdate=true;}
+
+/* simple kawaii face: round black dot eyes, round pink cheeks, thin little smile; happy squint on tap */
+var inkM=new THREE.MeshStandardMaterial({color:0x0b0b14,roughness:0.7});
+var blushM=new THREE.MeshBasicMaterial({color:0xf4a0a0,transparent:true,opacity:0.9,depthWrite:false});
+function faceOn(x,y,off){var z=zAt(x,y),n=new THREE.Vector3(x/(R0*R0),y/(R0*SY*R0*SY),z/(R0*R0)).normalize();return {p:new THREE.Vector3(x,y,z).addScaledVector(n,off),q:new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),n)};}
+var eyes=[],arcs=[],blushes=[];
+[-1,1].forEach(function(d){
+  var f=faceOn(d*0.36,0.14,0);
+  var g=new THREE.Group();g.position.copy(f.p);g.quaternion.copy(f.q);M.add(g);
+  var e=new THREE.Mesh(new THREE.SphereGeometry(0.095,32,24),inkM);e.scale.set(1,1,0.55);g.add(e);
+  var pts=[];for(var k=-3;k<=3;k++){var u=k*0.032;pts.push(new THREE.Vector3(u,0.08*(1-Math.pow(u/0.096,2))-0.03,0));}
+  var arc=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),16,0.02,8),inkM);arc.position.z=0.04;arc.visible=false;g.add(arc);
+  eyes.push(g);arcs.push(arc);
+  var fb=faceOn(d*0.48,0.0,0.03);
+  var bl=new THREE.Mesh(new THREE.CircleGeometry(1,32),blushM.clone());bl.scale.set(0.1,0.1,1);bl.position.copy(fb.p);bl.quaternion.copy(fb.q);bl.renderOrder=5;M.add(bl);blushes.push(bl);
+});
+var mf=faceOn(0,0.07,0),mg=new THREE.Group();mg.position.copy(mf.p);mg.quaternion.copy(mf.q);M.add(mg);
+var mp=[];for(var mi=-4;mi<=4;mi++){var mu=mi*0.024;mp.push(new THREE.Vector3(mu,-0.04*(1-Math.pow(mu/0.096,2)),0.035));}
+mg.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(mp),20,0.011,8),inkM));
+
+/* two leaves on top, like the logo */
+var ls=new THREE.Shape();ls.moveTo(0,0);ls.bezierCurveTo(0.05,0.3,0.42,0.36,0.66,0);ls.bezierCurveTo(0.42,-0.36,0.05,-0.3,0,0);
+function leafGeo(c1,c2){var g=new THREE.ExtrudeGeometry(ls,{depth:0.03,bevelEnabled:true,bevelThickness:0.1,bevelSize:0.06,bevelSegments:8,curveSegments:24});
+  vcolor(g,function(x,y){var t=Math.min(1,Math.abs(y)/0.3);return new THREE.Color(c1).lerp(new THREE.Color(c2),t*t);});return g;}
+var lm=gl(true);
+var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.04,0.3,12),gl(false,0x3f9d4f));stem.position.set(0.08,1.14,0.05);M.add(stem);
+var leafs=[[leafGeo(0x2f8a45,0x6fb85a),1.15,0.85],[leafGeo(0x6fc25a,0xc9e86a),0.3,0.95]];
+leafs.forEach(function(l){var m=new THREE.Mesh(l[0],lm);m.position.set(0.08,1.28,0.05);m.rotation.z=l[1];m.scale.set(l[2],l[2],l[2]);M.add(m);});
+
+/* little puddle with ripples */
+var pud=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({color:0x7fcfff,transparent:true,opacity:0.3,depthWrite:false}));
+pud.rotation.x=-Math.PI/2;pud.position.y=-1.09;pud.scale.set(1.9,1.9,1);scene.add(pud);
+var rings=[0,1].map(function(){var r=new THREE.Mesh(new THREE.TorusGeometry(1,0.014,6,64),new THREE.MeshBasicMaterial({color:0xcfeeff,transparent:true,opacity:0.5}));r.rotation.x=Math.PI/2;r.position.y=-1.08;scene.add(r);return r;});
+
+var moved=false,tapUntil=0,rotY=0,rotX=0,dragging=false,lx=0,ly=0,sway=true,t0=performance.now();
+stage.addEventListener('pointerdown',function(e){dragging=true;moved=false;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId);});
+stage.addEventListener('pointermove',function(e){if(!dragging)return;if(Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly)>2)moved=true;rotY+=(e.clientX-lx)*0.01;rotX+=(e.clientY-ly)*0.008;rotX=Math.max(-0.5,Math.min(0.6,rotX));lx=e.clientX;ly=e.clientY;});
+stage.addEventListener('pointerup',function(){dragging=false;if(!moved)tapUntil=(performance.now()-t0)/1000+1.6;});
+stage.addEventListener('dblclick',function(){rotY=0;rotX=0;});
+var btn=document.getElementById('spin');
+btn.onclick=function(){sway=!sway;btn.textContent='Auto-sway: '+(sway?'on':'off');};
+function loop(now){
+  var t=(now-t0)/1000;
+  var s=(sway&&!dragging)?Math.sin(t*0.8)*0.3:0;
+  M.rotation.y=rotY+s;M.rotation.x=rotX;
+  var b=Math.sin(t*1.8);M.scale.set(1-b*0.012,1+b*0.025,1-b*0.012);
+  var hap=(t%9<1.3)||t<tapUntil,bl=(t%4.5<0.13)?0.08:1;
+  eyes.forEach(function(g,i){g.children[0].visible=!hap;arcs[i].visible=hap;g.scale.y=hap?1:bl;});
+  blushes.forEach(function(x){x.material.opacity=hap?1:0.85;x.scale.set(hap?0.115:0.1,hap?0.115:0.1,1);});
+  mg.scale.set(hap?1.5:1,hap?1.5:1,1);
+  ripple(t);
+  bubs.forEach(function(bu,i){bu.position.y+=0.004;if(bu.position.y>0.75)bu.position.y=-0.75;bu.position.x+=Math.sin(t*2+i)*0.0008;});
+  rings.forEach(function(r,i){var f=((t*0.35+i*0.5)%1);r.scale.set(1.2+f*0.8,1.2+f*0.8,1);r.material.opacity=0.5*(1-f);});
+  renderer.render(scene,camera);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

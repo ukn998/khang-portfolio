@@ -1,0 +1,28 @@
+:root{
+--font-display:"Bebas Neue","Oswald",Impact,sans-serif;
+--font-serif:"Young Serif",Georgia,serif;
+--font-hand:"Gochi Hand","Comic Sans MS",cursive;
+--font-mono:"Courier Prime","Courier New",monospace;
+--font-sans:"Instrument Sans",system-ui,sans-serif;
+--fs-11:11px;--fs-12:12px;--fs-13:13px;--fs-14:14px;--fs-16:16px;--fs-18:18px;--fs-20:20px;--fs-24:24px;--fs-30:30px;--fs-38:38px;--fs-48:48px;--fs-64:64px;--fs-88:88px;--fs-120:120px;
+--lh-tight:.92; /* @kind font */
+--lh-snug:1.15; /* @kind font */
+--lh-body:1.55; /* @kind font */
+--lh-mono:1.6; /* @kind font */
+
+--tracking-display:.005em; /* @kind font */
+--tracking-mono-caps:.08em; /* @kind font */
+--tracking-label:.14em; /* @kind font */
+
+/* semantic */
+--text-hero:var(--fs-120);--text-h1:var(--fs-64);--text-h2:var(--fs-38);--text-h3:var(--fs-24);--text-body:var(--fs-16);--text-small:var(--fs-13);--text-label:var(--fs-11);
+--font-heading:var(--font-serif);--font-body:var(--font-mono);--font-ui:var(--font-sans);--font-annotation:var(--font-hand);
+}
+.kn-hero{font-family:var(--font-display);font-size:var(--text-hero);line-height:var(--lh-tight);letter-spacing:var(--tracking-display);text-transform:uppercase;color:var(--text-1);margin:0}
+.kn-h1{font-family:var(--font-serif);font-size:var(--text-h1);line-height:1.02;color:var(--text-1);margin:0;text-wrap:balance}
+.kn-h2{font-family:var(--font-serif);font-size:var(--text-h2);line-height:1.1;color:var(--text-1);margin:0;text-wrap:balance}
+.kn-h3{font-family:var(--font-display);font-size:var(--text-h3);letter-spacing:.02em;text-transform:uppercase;color:var(--text-1);margin:0}
+.kn-hand{font-family:var(--font-hand);font-size:var(--fs-30);line-height:1.1;color:var(--text-1)}
+.kn-body{font-family:var(--font-mono);font-size:var(--fs-14);line-height:var(--lh-mono);color:var(--text-2);text-wrap:pretty}
+.kn-prose{font-family:var(--font-sans);font-size:var(--text-body);line-height:var(--lh-body);color:var(--text-2);text-wrap:pretty}
+.kn-label{font-family:var(--font-mono);font-weight:700;font-size:var(--text-label);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-1)}

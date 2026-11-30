@@ -1,0 +1,23 @@
+/* Khang Nguyen — Field Notes palette. Paper neutrals + saturated sticker colors. */
+:root{
+--paper-50:#FBF8F1;--paper-100:#F4EEE1;--paper-200:#EAE1CE;--paper-300:#DCCFB4;
+--kraft-300:#DDBE98;--kraft-400:#C9A27A;--kraft-500:#B08657;--kraft-600:#8A6640;
+--ink-900:#1A1814;--ink-800:#2A2721;--ink-700:#3A362F;--ink-500:#6B655A;--ink-300:#A39C8E;--ink-100:#D9D3C6;
+--pink-200:#F9D3E1;--pink-400:#F2A2C0;--pink-600:#D8628F;
+--tomato-200:#FBD0BC;--tomato-400:#F58B5E;--tomato-500:#F2683A;--tomato-700:#C24A20;
+--mustard-200:#FBEAB4;--mustard-400:#F5CF5E;--mustard-500:#F0BE3C;--mustard-700:#A87B0A;
+--cobalt-200:#CAD7F7;--cobalt-400:#5B80E3;--cobalt-500:#2E5BD6;--cobalt-700:#1E3E99;
+--sage-200:#DDEBC6;--sage-400:#B6D186;--sage-500:#A3C46F;--sage-700:#5E7F30;
+--sky-200:#DCE7EE;--sky-400:#A9C3D2;--sky-500:#8DAFC3;--sky-700:#4F7389;
+--peach-300:#F6C7B2;--peach-400:#F2B49A;
+--tape:rgba(233,222,192,.86);--tape-pink:rgba(242,162,192,.78);--tape-blue:rgba(169,195,210,.8);
+/* semantic */
+--surface-page:var(--paper-100);--surface-card:var(--paper-50);--surface-kraft:var(--kraft-400);--surface-sunk:var(--paper-200);--surface-ink:var(--ink-900);
+--text-1:var(--ink-900);--text-2:var(--ink-700);--text-3:var(--ink-500);--text-on-ink:var(--paper-50);--text-link:var(--ink-900);
+--border-ink:var(--ink-900);--border-soft:rgba(26,24,20,.18);--border-rule:rgba(26,24,20,.85);
+--accent-1:var(--tomato-500);--accent-2:var(--cobalt-500);--accent-3:var(--mustard-500);--accent-4:var(--pink-400);--accent-5:var(--sage-500);
+--success:var(--sage-700);--success-bg:var(--sage-200);--warning:var(--mustard-700);--warning-bg:var(--mustard-200);
+--danger:var(--tomato-700);--danger-bg:var(--tomato-200);--info:var(--cobalt-700);--info-bg:var(--cobalt-200);
+--focus-ring:var(--cobalt-500);
+--chart-1:var(--tomato-500);--chart-2:var(--cobalt-500);--chart-3:var(--mustard-500);--chart-4:var(--sage-500);--chart-5:var(--pink-400);--chart-6:var(--sky-500);
+}
